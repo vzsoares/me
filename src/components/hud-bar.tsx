@@ -22,7 +22,7 @@ export function HudBar({ locale }: { locale: Locale }) {
           <span className="font-pixel text-lg leading-none">vz</span>
         </Link>
         <nav
-          aria-label="Primary"
+          aria-label={common.nav.label}
           className="label col-span-2 flex gap-4 text-fg-muted lg:col-span-5"
         >
           <Link href={`${home}#work`} className="link-wipe hover:text-fg">

@@ -68,6 +68,10 @@ describe("content", () => {
       const hash = createHash("sha256").update(source).digest("hex").slice(0, 16);
       expect(DIAGRAM_HASH_PATTERN.exec(svg)?.[1]).toBe(hash);
     }
+    const rendered = readdirSync(join(diagramsDir, "generated"))
+      .filter((file) => file.endsWith(".svg"))
+      .map((file) => file.replace(/\.svg$/, ".mmd"));
+    expect(rendered.filter((file) => !sources.includes(file))).toEqual([]);
   });
 
   test("resume PDFs exist for both languages", () => {

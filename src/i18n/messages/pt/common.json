@@ -1,6 +1,7 @@
 {
   "skip": "Pular para o conteúdo",
   "nav": {
+    "label": "Principal",
     "home": "Início",
     "work": "Projetos",
     "articles": "Artigos",

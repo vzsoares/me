@@ -24,6 +24,12 @@ export function Preloader({ cmd, line1, line2, done }: Props) {
         document.documentElement.classList.add("booted");
         return;
       }
+      // The CSS fallback already hid it (slow hydration); clearing `animation` would replay it.
+      if (getComputedStyle(el).visibility === "hidden") {
+        gsap.set(el, { display: "none" });
+        finish();
+        return;
+      }
       const counter = { value: 0 };
       const count = el.querySelector("[data-count]");
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });

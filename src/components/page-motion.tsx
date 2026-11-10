@@ -23,8 +23,13 @@ export function PageMotion({ children }: { children: ReactNode }) {
       const mm = gsap.matchMedia();
       let cancelBoot = () => {};
 
+      // `motion-ok` hides animated content via CSS, so it must follow the live preference.
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        html.classList.remove("motion-ok");
+      });
+
       mm.add(MOTION_OK, () => {
-        html.classList.add("motion-ready");
+        html.classList.add("motion-ok", "motion-ready");
         const q = gsap.utils.selector(el);
 
         if (!isFirst) {

@@ -14,10 +14,6 @@ export { gsap, ScrollTrigger, SplitText, useGSAP };
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 
-export function motionAllowed(): boolean {
-  return document.documentElement.classList.contains("motion-ok");
-}
-
 /** Resolves once the preloader is gone (immediately when it never ran). */
 export function whenBooted(callback: () => void): () => void {
   const root = document.documentElement;

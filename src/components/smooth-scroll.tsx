@@ -2,13 +2,23 @@
 
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/motion";
 
 let lenis: Lenis | null = null;
 
 export function SmoothScroll() {
   const pathname = usePathname();
+  // True on first load and back/forward, where the browser restores the scroll position.
+  const restoring = useRef(true);
+
+  useEffect(() => {
+    const onPopState = () => {
+      restoring.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia(MOTION_OK);
@@ -38,7 +48,9 @@ export function SmoothScroll() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every route change
   useEffect(() => {
-    if (window.location.hash) return;
+    const keep = restoring.current || window.location.hash !== "";
+    restoring.current = false;
+    if (keep) return;
     lenis?.scrollTo(0, { immediate: true, force: true });
     ScrollTrigger.refresh();
   }, [pathname]);

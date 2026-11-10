@@ -1,6 +1,7 @@
 {
   "skip": "Skip to content",
   "nav": {
+    "label": "Primary",
     "home": "Index",
     "work": "Work",
     "articles": "Articles",
