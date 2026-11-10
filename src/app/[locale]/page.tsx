@@ -5,6 +5,7 @@ import { Cover } from "@/components/cover";
 import { ExperienceSummary } from "@/components/experience-summary";
 import { ResumeLinks } from "@/components/resume-links";
 import { SectionHead } from "@/components/section-head";
+import { WolfHead } from "@/components/wolf/wolf-head";
 import { articles, readingMinutes } from "@/content/articles";
 import { projects } from "@/content/projects";
 import { formatMonth, localePath } from "@/content/site";
@@ -44,6 +45,12 @@ export default async function Home({ params }: Props) {
         aria-labelledby="hero-name"
         className="frame mx-2 flex min-h-[calc(100svh-3rem)] flex-col justify-between pt-6 pb-8 lg:mx-3"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[8%] right-[2%] hidden aspect-square w-[min(36vw,560px)] xl:block"
+        >
+          <WolfHead />
+        </div>
         <div className="page-grid gap-y-2">
           <p className="label col-span-2 text-fg-subtle lg:col-span-3" data-hero="0">
             <span className="mr-2 inline-block size-1.5 bg-accent align-middle" />
