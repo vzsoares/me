@@ -6,7 +6,7 @@
   "hero": {
     "role": "Full-stack developer",
     "location": "Belo Horizonte, Brazil",
-    "bio": "Full-stack developer at Approva, where I write the Terraform for our AWS account and build the serverless, event-driven backends that run on it. My day-to-day is TypeScript, Fastify, Lambda, ECS and Datadog. Here you'll find my projects with their architecture and costs, what I write, and my resume.",
+    "bio": "Full-stack developer at Approva, where I write the Terraform for our AWS account and build the serverless, event-driven backends that run on it. My day-to-day is TypeScript, Fastify, Lambda, ECS and CloudWatch. Here you'll find my projects with their architecture and costs, what I write, and my resume.",
     "scroll": "Scroll",
     "stats": [
       { "value": "~80%", "label": "AWS bill cut, $5k → $1k a month" },

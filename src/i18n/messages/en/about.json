@@ -6,7 +6,7 @@
   "label": "About",
   "title": "From tire shop to Terraform.",
   "intro": [
-    "I'm a full-stack developer at Approva, a startup that sells affordable housing through a fully digital real-estate marketplace. I started there on the front end in 2022 and today I own our AWS infrastructure as code, build the serverless backends and keep the bill in check. My days are TypeScript, Fastify, FastAPI, Lambda, ECS on Graviton, Terraform and Datadog.",
+    "I'm a full-stack developer at Approva, a startup that sells affordable housing through a fully digital real-estate marketplace. I started there on the front end in 2022 and today I own our AWS infrastructure as code, build the serverless backends and keep the bill in check. My days are TypeScript, Fastify, FastAPI, Lambda, ECS on Graviton, Terraform and CloudWatch.",
     "I didn't start in tech. For four and a half years I was a tire technician in Belo Horizonte, and I learned to code while working there full time. PodCodar, a non-profit community, took me in as an apprentice in 2021. I've been giving back as a volunteer mentor since 2022: code reviews, study guides and talks on Terraform and design patterns.",
     "Outside work I live in a tiling window manager: Manjaro with i3 on one machine, macOS on the other, Neovim and zsh on both, all of it versioned in a public dotfiles repo. I like small tools that do one thing well, and I write things down so I don't solve the same problem twice."
   ],

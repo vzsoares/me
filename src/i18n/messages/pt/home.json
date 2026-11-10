@@ -6,7 +6,7 @@
   "hero": {
     "role": "Desenvolvedor full-stack",
     "location": "Belo Horizonte, Brasil",
-    "bio": "Desenvolvedor full-stack na Approva, onde escrevo o Terraform da nossa conta AWS e construo os backends serverless e orientados a eventos que rodam nela. Meu dia a dia é TypeScript, Fastify, Lambda, ECS e Datadog. Aqui estão meus projetos com arquitetura e custos, o que escrevo e meu currículo.",
+    "bio": "Desenvolvedor full-stack na Approva, onde escrevo o Terraform da nossa conta AWS e construo os backends serverless e orientados a eventos que rodam nela. Meu dia a dia é TypeScript, Fastify, Lambda, ECS e CloudWatch. Aqui estão meus projetos com arquitetura e custos, o que escrevo e meu currículo.",
     "scroll": "Role",
     "stats": [
       { "value": "~80%", "label": "de corte na conta AWS, de US$ 5 mil para 1 mil por mês" },
