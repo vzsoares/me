@@ -47,7 +47,7 @@ export default async function Home({ params }: Props) {
       >
         <div
           aria-hidden="true"
-          className="absolute top-[2%] right-0 z-10 hidden aspect-square w-[min(40vw,660px)] [mask-image:radial-gradient(closest-side,black_86%,transparent)] xl:block"
+          className="absolute top-[2%] right-0 z-10 hidden aspect-square w-[min(40vw,660px)] xl:block"
         >
           <WolfHead />
         </div>

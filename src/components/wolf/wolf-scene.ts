@@ -28,54 +28,84 @@ const mirror = (points: P[]): P[] => [
   ...points.filter(([x]) => x !== 0).map(([x, y, z]): P => [-x, y, z]),
 ];
 
-// Hand-placed hull of a maned wolf head (+z is the nose, +y up): narrow muzzle, broad cheeks.
-const skull: P[] = mirror([
-  [0, -0.02, 1.48],
-  [0, -0.16, 1.44],
-  [0, 0.14, 0.95],
-  [0, 0.36, 0.45],
-  [0, 0.5, 0.05],
-  [0, 0.48, -0.35],
-  [0, 0.18, -0.68],
-  [0, -0.25, -0.6],
-  [0, -0.32, 1.12],
-  [0, -0.48, 0.55],
-  [0, -0.55, 0],
-  [0.13, 0.04, 1.2],
-  [0.14, -0.22, 1.05],
-  [0.3, 0.26, 0.42],
-  [0.46, -0.08, 0.2],
-  [0.44, 0.34, -0.05],
-  [0.42, 0.1, -0.45],
-  [0.3, -0.42, 0.25],
-  [0.32, -0.36, -0.42],
+// Hand-placed hulls of a maned wolf head (+z is the nose, +y up). Proportions follow the species
+// accounts: fox-like, a slender muzzle, the head about twice as long as it is wide. Cranium and
+// muzzle are separate hulls because a single convex hull can't show the stop (the step from
+// forehead down to the muzzle bridge).
+const cranium: P[] = mirror([
+  [0, 0.6, 0.2],
+  [0, 0.58, -0.2],
+  [0, 0.3, -0.55],
+  [0, -0.15, -0.5],
+  [0, -0.52, 0],
+  [0, -0.45, 0.4],
+  [0, 0.42, 0.55],
+  [0, -0.2, 0.6],
+  [0.3, 0.42, 0.42],
+  [0.52, 0, 0.18],
+  [0.46, 0.48, -0.05],
+  [0.42, 0.15, -0.42],
+  [0.38, -0.38, 0.15],
+  [0.32, -0.3, -0.4],
+  [0.3, -0.25, 0.55],
 ]);
 
-// The oversized upright ears are the species' signature: base front, outer, back, inner, tip.
+const muzzle: P[] = mirror([
+  [0, 0.3, 0.3],
+  [0, 0.24, 1.05],
+  [0, 0.12, 1.42],
+  [0, -0.12, 1.4],
+  [0, -0.32, 1.05],
+  [0, -0.34, 0.3],
+  [0.2, 0.26, 0.3],
+  [0.2, -0.28, 0.3],
+  [0.17, 0.18, 0.95],
+  [0.17, -0.24, 0.92],
+  [0.1, 0.04, 1.38],
+  [0.1, -0.1, 1.36],
+]);
+
+// Ears about three-fifths of the head's length and broad at the base (over half as wide as
+// long), splayed outward, rounded at the tip, tilted slightly forward. Order: base front, outer, back, inner, tip front, tip back, tip peak.
 const EAR: P[] = [
-  [0.2, 0.47, -0.02],
-  [0.46, 0.3, -0.12],
-  [0.32, 0.4, -0.38],
-  [0.12, 0.5, -0.25],
-  [0.55, 1.55, -0.3],
+  [0.1, 0.52, 0.08],
+  [0.62, 0.28, 0],
+  [0.48, 0.4, -0.42],
+  [0.08, 0.56, -0.3],
+  [0.56, 1.5, -0.04],
+  [0.8, 1.44, -0.26],
+  [0.69, 1.6, -0.15],
 ];
 
-// Facial strokes (one slanted eye, the jaw line), right side; mirrored for the left.
-const STROKES: [P, P][] = [
-  [
-    [0.23, 0.21, 0.62],
-    [0.37, 0.15, 0.4],
-  ],
-  [
-    [0.14, -0.2, 1.0],
-    [0.33, -0.3, 0.38],
-  ],
+type Stroke = { from: P; to: P; cast: "side" | "under" };
+
+// Pale markings from the species' coloring, right side (mirrored for the left): a slanted eye,
+// the mouth line, and the edge of the white throat bib.
+const STROKES: Stroke[] = [
+  { from: [0.2, 0.32, 0.62], to: [0.33, 0.36, 0.44], cast: "side" },
+  { from: [0.15, -0.24, 0.95], to: [0.34, -0.34, 0.25], cast: "side" },
+  { from: [0.1, 0, 0.98], to: [0.24, 0, 0.35], cast: "under" },
+  { from: [0.24, 0, 0.35], to: [0.18, 0, -0.08], cast: "under" },
 ];
 
-const PIVOT = new Vector3(0, 0.5, 0.4);
-// Farthest point from the pivot is the ear tip (~1.2 units); at this scale it stays inside the
-// canvas edge fade at every rotation angle.
-const SCALE = 1.15;
+// Nose outline, drawn just in front of the muzzle tip.
+const NOSE: P[] = [
+  [-0.09, 0.08, 1.45],
+  [0.09, 0.08, 1.45],
+  [0, -0.06, 1.45],
+];
+
+// The black mane at the nape: three short strokes rising off the back of the skull.
+const MANE: { base: P; lift: P }[] = [
+  { base: [0, 0.42, -0.5], lift: [0, 0.2, -0.24] },
+  { base: [0.14, 0.26, -0.48], lift: [0.06, 0.16, -0.24] },
+  { base: [-0.14, 0.26, -0.48], lift: [-0.06, 0.16, -0.24] },
+];
+
+const PIVOT = new Vector3(0, 0.55, 0.43);
+// The head reaches ~1.15 units above and below the pivot and ~1 unit from the spin axis, so at
+// this scale it fills about 85% of the camera's half-height (1.74) at every rotation angle.
+const SCALE = 1.28;
 const FACE_OPACITY = 0.07;
 const GHOST_OPACITY = 0.16;
 const ASSEMBLE_SECONDS = 2.2;
@@ -123,30 +153,40 @@ function sortByHeight(flat: number[]): number[] {
   return segments.flat();
 }
 
-/** Lays strokes on the hull by raycasting sideways from outside it, then lifts them off the face. */
-function onSurface(target: Mesh, strokes: [P, P][]): number[] {
-  const ray = new Raycaster();
-  const project = (p: P) => {
-    const point = centered(p);
-    const out = Math.sign(point.x) || 1;
-    ray.set(new Vector3(out * 4, point.y, point.z), new Vector3(-out, 0, 0));
-    const hit = ray.intersectObject(target)[0];
-    const surface = hit ? hit.point : point;
-    return [surface.x + out * 0.015, surface.y, surface.z];
-  };
-  return strokes.flatMap(([a, b]) => [...project(a), ...project(b)]);
+const ray = new Raycaster();
+
+/**
+ * Snaps a point onto the hull, casting from outside: sideways toward the midline, or up from
+ * below for markings on the underside. The result is lifted slightly off the face.
+ */
+function snap(targets: Mesh[], p: P, cast: Stroke["cast"] | "behind"): Vector3 {
+  const point = centered(p);
+  const out = Math.sign(point.x) || 1;
+  if (cast === "side") ray.set(new Vector3(out * 4, point.y, point.z), new Vector3(-out, 0, 0));
+  else if (cast === "under") ray.set(new Vector3(point.x, -4, point.z), new Vector3(0, 1, 0));
+  else ray.set(new Vector3(point.x, point.y, -4), new Vector3(0, 0, 1));
+  const hit = ray.intersectObjects(targets, false)[0];
+  if (!hit) return point;
+  const lift = cast === "side" ? [out, 0, 0] : cast === "under" ? [0, -1, 0] : [0, 0, -1];
+  return hit.point.add(new Vector3(lift[0], lift[1], lift[2]).multiplyScalar(0.015));
+}
+
+function flat(points: Vector3[]): number[] {
+  return points.flatMap((v) => [v.x, v.y, v.z]);
 }
 
 /** A triangle inset on the ear's front face (base front, base outer, tip). */
 function innerEar(s: 1 | -1): number[] {
-  const [front, outer, , , tip] = side(EAR, s).map(centered);
+  const ear = side(EAR, s).map(centered);
+  const [front, outer, , , tip] = ear;
   if (!front || !outer || !tip) return [];
   const middle = front.clone().add(outer).add(tip).divideScalar(3);
+  // Lift along the front face's outward normal so the stroke never sinks into the ear.
+  const centroid = ear.reduce((sum, v) => sum.add(v), new Vector3()).divideScalar(ear.length);
+  const normal = outer.clone().sub(front).cross(tip.clone().sub(front)).normalize();
+  if (normal.dot(middle.clone().sub(centroid)) < 0) normal.negate();
   const [a, b, c] = [front, outer, tip].map((v) =>
-    v
-      .clone()
-      .lerp(middle, 0.42)
-      .setZ(v.z + 0.03),
+    v.clone().lerp(middle, 0.42).addScaledVector(normal, 0.025),
   );
   if (!a || !b || !c) return [];
   return [a, c, c, b, b, a].flatMap((v) => [v.x, v.y, v.z]);
@@ -161,7 +201,7 @@ function boldLines(points: number[], tint: string, width: number) {
 }
 
 function buildHologram() {
-  const hulls = [skull, side(EAR, 1), side(EAR, -1)].map(
+  const hulls = [cranium, muzzle, side(EAR, 1), side(EAR, -1)].map(
     (points) => new ConvexGeometry(points.map(centered)),
   );
 
@@ -169,22 +209,33 @@ function buildHologram() {
     color: color.accent,
     transparent: true,
     opacity: FACE_OPACITY,
-    // Faces write depth so front edges hide the far ones; the offset keeps edges on top.
+    depthWrite: false,
+  });
+  // Transparent faces draw after the opaque lines, so they can't hide edges. An invisible
+  // depth-only pass of the same hulls draws first; the offset keeps edges on the surface visible.
+  const depthOnly = new MeshBasicMaterial({
+    colorWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: 1,
     polygonOffsetUnits: 1,
   });
   const meshes = hulls.map((hull) => new Mesh(hull, faces));
+  const occluders = hulls.map((hull) => {
+    const mesh = new Mesh(hull, depthOnly);
+    mesh.renderOrder = -1;
+    return mesh;
+  });
   const group = new Group();
-  group.add(...meshes);
+  group.add(...occluders, ...meshes);
 
-  const edgePoints = sortByHeight(
-    hulls.flatMap((hull) => pruneStubs(positions(new EdgesGeometry(hull, 30)))),
-  );
+  const creases = hulls.map((hull) => pruneStubs(positions(new EdgesGeometry(hull, 30))));
+  const edgePoints = sortByHeight(creases.flat());
+  // The muzzle's back half sits inside the cranium, so it stays out of the see-through lines.
+  const ghostPoints = creases.filter((_, i) => i !== 1).flat();
   const edges = boldLines(edgePoints, color.accent, 2.2);
 
   const ghostGeometry = new BufferGeometry();
-  ghostGeometry.setAttribute("position", new Float32BufferAttribute(edgePoints, 3));
+  ghostGeometry.setAttribute("position", new Float32BufferAttribute(ghostPoints, 3));
   const ghostMaterial = new LineBasicMaterial({
     color: color.accent,
     transparent: true,
@@ -193,13 +244,33 @@ function buildHologram() {
   });
   const ghost = new LineSegments(ghostGeometry, ghostMaterial);
 
-  const skullMesh = meshes[0];
-  const strokes = [
-    ...STROKES,
-    ...STROKES.map(([a, b]): [P, P] => [side([a], -1)[0] ?? a, side([b], -1)[0] ?? b]),
-  ];
-  const facial = skullMesh ? onSurface(skullMesh, strokes) : [];
-  const details = boldLines([...facial, ...innerEar(1), ...innerEar(-1)], color.fg, 1.4);
+  const head = meshes.slice(0, 2);
+  const mirrored = (stroke: Stroke): Stroke => ({
+    ...stroke,
+    from: [-stroke.from[0], stroke.from[1], stroke.from[2]],
+    to: [-stroke.to[0], stroke.to[1], stroke.to[2]],
+  });
+  const markings = head.length
+    ? [...STROKES, ...STROKES.map(mirrored)].flatMap((stroke) =>
+        flat([snap(head, stroke.from, stroke.cast), snap(head, stroke.to, stroke.cast)]),
+      )
+    : [];
+  const mane = head.length
+    ? MANE.flatMap(({ base, lift }) => {
+        const root = snap(head, base, "behind");
+        return flat([root, root.clone().add(new Vector3(...lift))]);
+      })
+    : [];
+  const nose = NOSE.map(centered);
+  const noseLines = nose.flatMap((v, i) => {
+    const next = nose[(i + 1) % nose.length] ?? v;
+    return [v.x, v.y, v.z, next.x, next.y, next.z];
+  });
+  const details = boldLines(
+    [...markings, ...mane, ...noseLines, ...innerEar(1), ...innerEar(-1)],
+    color.fg,
+    1.4,
+  );
 
   const split = boldLines(edgePoints, color.fg, 1.2);
   split.lines.visible = false;

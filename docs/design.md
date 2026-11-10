@@ -61,9 +61,11 @@ or the light/lavender palette.
 3. Only `transform` and `opacity` animate. Measured CLS is ≤0.011 on every page (target <0.05).
 4. Every page is fully server-rendered (static export). No client-only spinners.
 5. Three.js is used once: an original edge-line hologram of a lobo-guará head (ZenhaLab's animal)
-   on the right of the desktop hero (≥1280px). A hand-placed convex hull (skull and muzzle plus two
-   ears) gives a few bold orange creases (stub edges are pruned), faint back edges show through,
-   off-white strokes mark the eyes, jaw and inner ears, and the faces are barely tinted. There are
+   on the right of the desktop hero (≥1280px). Hand-placed convex hulls (cranium, muzzle and two
+   ears, proportioned from species accounts: slender muzzle, ears about three-fifths of the head
+   length and broad at the base) give a few bold orange creases (stub edges are pruned, and a
+   depth-only pass hides the buried ones), faint back edges show through,
+   off-white strokes mark the eyes, jaw, nose, throat bib, inner ears and a short nape mane, and the faces are barely tinted. There are
    no lights, glow or particles: motion comes from the lines, which assemble bottom-up, spin slowly
    and glitch briefly (sideways jolt plus an off-white split copy) every few seconds, or on click.
    It loads after the load event, a painted frame, the preloader and an idle callback; shaders
