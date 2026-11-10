@@ -33,6 +33,7 @@ idea we kept has a job in that story.
 | Hover `+` and cursor | `+` on project cards; a crosshair cursor with a mono label (`Read the docs`, `Copy`, `PDF`) | Labels say what a click will do. Fine pointers only, never with reduced motion |
 | Light inversion | The footer flips to ZenhaLab warm paper with a notched ink panel | A clear "end of document", and it ties the site to the ZenhaLab brand |
 | Page transitions | A panel wipe on client navigations (not on first load) | Keeps navigation feeling continuous without Barba; App Router + one GSAP tween |
+| Smooth scroll | Not taken: native scrolling | Wheel and trackpad keep the speed the visitor set in their OS |
 
 What we did **not** take: their logo, wordmark, brackets, barcodes, copy, project grid proportions,
 or the light/lavender palette.
@@ -52,7 +53,7 @@ or the light/lavender palette.
 
 ## Motion rules
 
-1. `prefers-reduced-motion: reduce` turns off everything: no preloader, Lenis, reveals, scramble,
+1. `prefers-reduced-motion: reduce` turns off everything: no preloader, reveals, scramble,
    wipe, cursor or scroll cue. Content renders in its final state.
 2. Hidden start states exist only when motion is allowed (`html.motion-ok`, set before paint). If
    JS never runs, a CSS fallback reveals content at 3.5s.

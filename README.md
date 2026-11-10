@@ -3,7 +3,7 @@
 Personal site of Vinicius Zenha: projects with architecture docs and cost analysis, articles, and
 experience, in English and Portuguese.
 
-Next.js App Router static export, TypeScript strict, Tailwind v4, GSAP + Lenis, Biome, Bun.
+Next.js App Router static export, TypeScript strict, Tailwind v4, GSAP, Biome, Bun.
 
 ```sh
 bun install

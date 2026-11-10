@@ -9,7 +9,6 @@ import { Cursor } from "@/components/cursor";
 import { Footer } from "@/components/footer";
 import { HudBar } from "@/components/hud-bar";
 import { Preloader } from "@/components/preloader";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { site } from "@/content/site";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { t } from "@/i18n/messages";
@@ -76,7 +75,6 @@ export default async function LocaleLayout({
           {common.skip}
         </a>
         <Preloader {...common.preloader} />
-        <SmoothScroll />
         <main id="main">{children}</main>
         <Footer locale={locale} />
         <HudBar locale={locale} />
