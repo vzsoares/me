@@ -1,17 +1,15 @@
 import {
   AdditiveBlending,
-  BufferGeometry,
+  type BufferGeometry,
   CanvasTexture,
   ConeGeometry,
   DirectionalLight,
   EdgesGeometry,
-  Float32BufferAttribute,
   Group,
   HemisphereLight,
   IcosahedronGeometry,
   Line,
   LineBasicMaterial,
-  LineLoop,
   LineSegments,
   Mesh,
   MeshStandardMaterial,
@@ -25,6 +23,11 @@ import {
   Timer,
   WebGLRenderer,
 } from "three";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { color } from "@/lib/tokens";
 
 const coatDeep = "#b4520f";
@@ -140,28 +143,34 @@ function seeded(seed: number) {
   };
 }
 
-/** Short radial dashes on a shell around the head; reads as sparks without particles. */
-function buildSparks(count: number, inner: number, spread: number, tint: string, seed: number) {
-  const rand = seeded(seed);
-  const points: number[] = [];
-  for (let i = 0; i < count; i++) {
-    const theta = rand() * Math.PI * 2;
-    const phi = Math.acos(2 * rand() - 1) * 0.7 + Math.PI * 0.15;
-    const dir = [Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)];
-    const r1 = inner + rand() * spread;
-    const r2 = r1 + 0.07 + rand() * 0.2;
-    points.push(...dir.map((d) => d * r1), ...dir.map((d) => d * r2));
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(points, 3));
-  const material = new LineBasicMaterial({
+// Plain WebGL lines are always 1px; LineMaterial draws real pixel widths.
+function boldLines(points: number[], tint: string, width: number, opacity: number) {
+  const geometry = new LineSegmentsGeometry();
+  geometry.setPositions(points);
+  const material = new LineMaterial({
     color: tint,
+    linewidth: width,
     transparent: true,
-    opacity: 0.7,
+    opacity,
     blending: AdditiveBlending,
     depthWrite: false,
   });
-  return { lines: new LineSegments(geometry, material), material };
+  return { lines: new LineSegments2(geometry, material), material };
+}
+
+/** A few long radial streaks on a shell around the head. */
+function buildStreaks(count: number, inner: number, tint: string, width: number, seed: number) {
+  const rand = seeded(seed);
+  const points: number[] = [];
+  for (let i = 0; i < count; i++) {
+    const theta = (i / count) * Math.PI * 2 + rand() * 0.6;
+    const phi = Math.PI / 2 + (rand() - 0.5) * 1.6;
+    const dir = [Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)];
+    const r1 = inner + rand() * 0.25;
+    const r2 = r1 + 0.3 + rand() * 0.35;
+    points.push(...dir.map((d) => d * r1), ...dir.map((d) => d * r2));
+  }
+  return boldLines(points, tint, width, 0.95);
 }
 
 function glowTexture(): CanvasTexture {
@@ -193,25 +202,19 @@ function glow(texture: CanvasTexture, tint: string, opacity: number) {
   return { sprite: new Sprite(material), material };
 }
 
-function ring(radius: number, tint: string, opacity: number): LineLoop {
+// Opaque on purpose: wide lines are drawn as capped segments, so any transparency doubles up at
+// every joint and the ring turns dotted.
+function ring(radius: number, tint: string, width: number) {
   const points: number[] = [];
-  const segments = 96;
-  for (let i = 0; i < segments; i++) {
+  const segments = 128;
+  for (let i = 0; i <= segments; i++) {
     const a = (i / segments) * Math.PI * 2;
     points.push(Math.cos(a) * radius, Math.sin(a) * radius, 0);
   }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(points, 3));
-  return new LineLoop(
-    geometry,
-    new LineBasicMaterial({
-      color: tint,
-      transparent: true,
-      opacity,
-      blending: AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
+  const geometry = new LineGeometry();
+  geometry.setPositions(points);
+  const material = new LineMaterial({ color: tint, linewidth: width });
+  return { lines: new Line2(geometry, material), material };
 }
 
 export type WolfHandle = {
@@ -251,11 +254,12 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
   bead.sprite.scale.setScalar(0.32);
 
   const head = buildHead();
-  const near = buildSparks(56, 1.55, 0.4, color.accent, 7);
-  const far = buildSparks(34, 1.95, 0.35, color.fg, 13);
-  const orbitRing = ring(1.5, color.accent, 0.3);
-  orbitRing.rotation.set(1.2, 0, 0.3);
-  scene.add(halo.sprite, head, near.lines, far.lines, orbitRing, bead.sprite);
+  const warm = buildStreaks(7, 1.6, color.accent, 3, 7);
+  const cool = buildStreaks(5, 1.75, color.fg, 2, 13);
+  const orbitRing = ring(1.5, color.accent, 1.5);
+  orbitRing.lines.rotation.set(1.2, 0, 0.3);
+  const lineMaterials = [warm.material, cool.material, orbitRing.material];
+  scene.add(halo.sprite, head, warm.lines, cool.lines, orbitRing.lines, bead.sprite);
 
   const place = (t: number) => {
     const x = Math.cos(t * 0.8) * 1.9;
@@ -269,6 +273,7 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
     const { clientWidth: w, clientHeight: h } = canvas;
     if (w === 0 || h === 0) return;
     renderer.setSize(w, h, false);
+    for (const material of lineMaterials) material.resolution.set(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
@@ -277,7 +282,7 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
   observer.observe(canvas);
 
   head.rotation.y = -0.6;
-  near.lines.rotation.y = 0.4;
+  warm.lines.rotation.y = 0.4;
   place(1.2);
   resize();
 
@@ -288,12 +293,12 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
     const t = timer.getElapsed();
     head.rotation.y += dt * 0.45;
     head.position.y = Math.sin(t * 1.1) * 0.05;
-    near.lines.rotation.y -= dt * 0.22;
-    near.lines.rotation.x = Math.sin(t * 0.3) * 0.15;
-    far.lines.rotation.y += dt * 0.12;
-    orbitRing.rotation.z += dt * 0.3;
-    near.material.opacity = 0.55 + 0.35 * Math.sin(t * 2.1);
-    far.material.opacity = 0.3 + 0.2 * Math.sin(t * 1.3 + 1);
+    warm.lines.rotation.y -= dt * 0.22;
+    warm.lines.rotation.x = Math.sin(t * 0.3) * 0.15;
+    cool.lines.rotation.y += dt * 0.14;
+    orbitRing.lines.rotation.z += dt * 0.3;
+    warm.material.opacity = 0.75 + 0.25 * Math.sin(t * 1.6);
+    cool.material.opacity = 0.7 + 0.3 * Math.sin(t * 1.1 + 1);
     halo.material.opacity = 0.32 + 0.1 * Math.sin(t * 0.9);
     place(t + 1.2);
     renderer.render(scene, camera);

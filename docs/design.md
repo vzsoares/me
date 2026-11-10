@@ -62,6 +62,6 @@ or the light/lavender palette.
 4. Every page is fully server-rendered (static export). No client-only spinners.
 5. Three.js is used once: a stylized low-poly lobo-guará head (ZenhaLab's animal) on the right of
    the desktop hero (≥1280px), built from translucent flat-shaded primitives in the site palette, with
-   a glow halo, an orbiting light, a thin ring and spark lines, so there is no model file or license. It loads after the load event, a painted
+   a glow halo, an orbiting light, a solid ring and a few bold streaks, so there is no model file or license. It loads after the load event, a painted
    frame, the preloader and an idle callback; smaller screens never download it; it stops
    rendering off screen or in a hidden tab, and under reduced motion it draws one still frame.
