@@ -85,7 +85,7 @@ ${fontCss}
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; padding: 13mm 14mm 12mm; font-family: "Geist", Arial, sans-serif; color: #141414; font-size: 8.4pt; line-height: 1.38; }
+body { margin: 0; padding: 11mm 14mm 10mm; font-family: "Geist", Arial, sans-serif; color: #141414; font-size: 8.4pt; line-height: 1.38; }
 a { color: inherit; text-decoration: none; border-bottom: 0.5pt solid #c9c4ba; }
 p { margin: 0; }
 header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; padding-bottom: 8pt; border-bottom: 1.2pt solid #141414; }
@@ -93,6 +93,7 @@ h1 { margin: 0; font-size: 23pt; font-weight: 600; letter-spacing: -0.03em; line
 .title { margin-top: 5pt; font-family: "Geist Mono", monospace; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #b4520f; }
 .contacts { text-align: right; font-family: "Geist Mono", monospace; font-size: 7.3pt; line-height: 1.55; color: #3d3b37; }
 h2 { margin: 11pt 0 4pt; font-family: "Geist Mono", monospace; font-size: 7.6pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #b4520f; }
+.b2b { color: #b4520f; }
 .meta { color: #5d5a54; font-size: 7.6pt; white-space: nowrap; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
 .job + .job { margin-top: 6pt; }
@@ -114,6 +115,7 @@ li::marker { color: #b4520f; }
     <p>${link(`mailto:${site.email}`, site.email)} · ${link(resume.phone.href, resume.phone.label)}</p>
     <p>${link(site.links.linkedin)} · ${link(site.links.github)}</p>
     <p>${e(resume.location[locale])}</p>
+    <p class="b2b">${e(resume.b2b[locale])}</p>
   </div>
 </header>
 ${section(h.summary[locale], `<p>${e(resume.summary[locale])}</p>`)}

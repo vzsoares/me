@@ -26,7 +26,8 @@
     "socials": "Elsewhere",
     "pages": "Pages",
     "built": "Static export on Next.js. No trackers, no cookies.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "b2b": "Available for B2B contracts through ZenhaLab, my registered company in Brazil."
   },
   "preloader": {
     "cmd": "terraform apply -auto-approve",

@@ -3,6 +3,10 @@ export const resume = {
   title: { en: "Full-Stack Developer", pt: "Desenvolvedor Full-Stack" },
   documentTitle: { en: "Vinicius Zenha, Resume", pt: "Vinicius Zenha, Currículo" },
   phone: { label: "+55 31 99203-7581", href: "tel:+5531992037581" },
+  b2b: {
+    en: "Open to B2B contracts (ZenhaLab, Brazil)",
+    pt: "Aberto a contratos PJ (ZenhaLab, CNPJ ativo)",
+  },
   location: { en: "Belo Horizonte, Brazil · Remote", pt: "Belo Horizonte, Brasil · Remoto" },
   portfolio: { en: "Portfolio", pt: "Portfólio" },
   headings: {

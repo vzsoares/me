@@ -18,6 +18,10 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="page-grid gap-y-12">
         <div className="col-span-4 lg:col-span-3">
           <p className="label text-paper-muted">{common.footer.lead}</p>
+          <p className="label mt-4 flex gap-2">
+            <span aria-hidden="true" className="mt-[0.3em] size-1.5 shrink-0 bg-accent" />
+            {common.footer.b2b}
+          </p>
         </div>
         <div className="col-span-4 lg:col-span-9">
           <p className="text-[clamp(1.5rem,6.4vw,5.5rem)] text-paper-muted leading-[0.95] tracking-[-0.045em]">
