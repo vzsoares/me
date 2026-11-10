@@ -45,9 +45,11 @@ export const experience: Company[] = [
         },
         siteBullets: {
           en: [
+            "Replaced Datadog with CloudWatch alarms across the platform, cutting monitoring cost from about $450 to under $5 a month.",
             "Architected and provisioned the infrastructure for Task-flow, an internal Django + Playwright RPA service.",
           ],
           pt: [
+            "Substituí o Datadog por alarmes do CloudWatch em toda a plataforma, cortando o custo de monitoramento de cerca de US$ 450 para menos de US$ 5 por mês.",
             "Arquitetei e provisionei a infraestrutura do Task-flow, um serviço interno de RPA em Django + Playwright.",
           ],
         },
