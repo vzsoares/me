@@ -14,7 +14,7 @@
       { "value": "2×", "label": "certificado AWS" }
     ]
   },
-  "tagline": "Uma boa arquitetura é a que cabe em uma página, roda com uma conta pequena e pode ir para produção numa sexta-feira.",
+  "tagline": "Eu não gosto muito de citações, mas já que você está aqui, não esqueça de aproveitar a viagem!",
   "work": {
     "label": "Projetos",
     "tags": "IaC / Serverless / Custo",
