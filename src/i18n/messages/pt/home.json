@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Vinicius Zenha: desenvolvedor full-stack, AWS e Terraform",
+    "description": "Desenvolvedor full-stack responsável por infraestrutura AWS como código em produção. Projetos com documentação de arquitetura e análise de custo, artigos e experiência."
+  },
+  "hero": {
+    "role": "Desenvolvedor full-stack",
+    "location": "Belo Horizonte, Brasil",
+    "bio": "Desenvolvedor full-stack na Approva, onde escrevo o Terraform da nossa conta AWS e construo os backends serverless e orientados a eventos que rodam nela. Meu dia a dia é TypeScript, Fastify, Lambda, ECS e Datadog. Aqui estão meus projetos com arquitetura e custos, o que escrevo e meu currículo.",
+    "scroll": "Role",
+    "stats": [
+      { "value": "~80%", "label": "de corte na conta AWS, de US$ 5 mil para 1 mil por mês" },
+      { "value": "4+ anos", "label": "entregando software em produção" },
+      { "value": "2×", "label": "certificado AWS" }
+    ]
+  },
+  "tagline": "Uma boa arquitetura é a que cabe em uma página, roda com uma conta pequena e pode ir para produção numa sexta-feira.",
+  "work": {
+    "label": "Projetos",
+    "tags": "IaC / Serverless / Custo",
+    "read": "Ler a documentação",
+    "repo": "Código",
+    "live": "No ar"
+  },
+  "articles": {
+    "label": "Artigos",
+    "tags": "Notas de campo / Números",
+    "read": "Ler"
+  },
+  "experience": {
+    "label": "Experiência",
+    "tags": "Nuvem / Backend / Ensino",
+    "current": "Atual",
+    "more": "Experiência completa"
+  }
+}

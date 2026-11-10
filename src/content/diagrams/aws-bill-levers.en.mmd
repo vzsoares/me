@@ -1,0 +1,12 @@
+flowchart TB
+  bill[Monthly AWS bill<br/>~$5k] --> find[Where does it go?<br/>spend by service]
+  find --> size[Rightsize<br/>EC2, RDS, EBS IOPS]
+  find --> keep[Stop keeping everything<br/>S3 lifecycle, log retention]
+  find --> old[Leave legacy versions<br/>Lambda, RDS, ECS]
+  find --> etl[Parse incrementally<br/>Glue jobs]
+  find --> gone[Delete what nobody uses]
+  size --> after[~$1k a month]
+  keep --> after
+  old --> after
+  etl --> after
+  gone --> after

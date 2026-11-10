@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "Sobre",
+    "description": "Quem sou, como cheguei ao software, minha experiência completa, habilidades, certificações e palestras. Currículo em inglês e português."
+  },
+  "label": "Sobre",
+  "title": "Da borracharia ao Terraform.",
+  "intro": [
+    "Sou desenvolvedor full-stack na Approva, uma startup que vende habitação popular por um marketplace imobiliário totalmente digital. Entrei no front-end em 2022 e hoje sou responsável pela nossa infraestrutura AWS como código, construo os backends serverless e mantenho a conta sob controle. Meu dia é TypeScript, Fastify, FastAPI, Lambda, ECS em Graviton, Terraform e Datadog.",
+    "Não comecei na tecnologia. Por quatro anos e meio fui técnico em pneus em Belo Horizonte, e aprendi a programar enquanto trabalhava lá em tempo integral. A PodCodar, uma comunidade sem fins lucrativos, me acolheu como aprendiz em 2021. Desde 2022 retribuo como mentor voluntário: code reviews, guias de estudo e palestras sobre Terraform e padrões de projeto.",
+    "Fora do trabalho eu vivo num gerenciador de janelas em mosaico: Manjaro com i3 numa máquina, macOS na outra, Neovim e zsh nas duas, tudo versionado num repositório público de dotfiles. Gosto de ferramentas pequenas que fazem uma coisa bem, e escrevo tudo para não resolver o mesmo problema duas vezes."
+  ],
+  "experience": "Experiência",
+  "current": "Atual",
+  "skills": "Habilidades",
+  "certs": "Certificações",
+  "education": "Formação",
+  "languages": "Idiomas",
+  "talks": "Palestras",
+  "watch": "Assistir",
+  "resume": "Currículo",
+  "resumeLead": "Uma página, nos dois idiomas."
+}

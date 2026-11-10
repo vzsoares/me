@@ -1,0 +1,44 @@
+{
+  "skip": "Pular para o conteúdo",
+  "nav": {
+    "home": "Início",
+    "work": "Projetos",
+    "articles": "Artigos",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "lang": {
+    "label": "Idioma",
+    "en": "English",
+    "pt": "Português"
+  },
+  "clock": "Hora local em Belo Horizonte",
+  "resume": {
+    "label": "Currículo",
+    "en": "Resume (EN)",
+    "pt": "Currículo (PT)",
+    "download": "PDF"
+  },
+  "footer": {
+    "kicker": "contato;",
+    "lead": "Infra, backends ou uma conta de nuvem que cresceu mais rápido que o produto: me escreva.",
+    "socials": "Redes",
+    "pages": "Páginas",
+    "built": "Export estático em Next.js. Sem rastreadores, sem cookies.",
+    "rights": "Todos os direitos reservados."
+  },
+  "preloader": {
+    "cmd": "terraform apply -auto-approve",
+    "line1": "planejando 4 páginas, 2 idiomas",
+    "line2": "provisionando me.zenhalab.com",
+    "done": "Apply complete."
+  },
+  "meta": {
+    "description": "Vinicius Zenha, desenvolvedor full-stack em Belo Horizonte. AWS, Terraform e backends serverless: projetos com documentação de arquitetura e análise de custo, artigos e experiência."
+  },
+  "notFound": {
+    "title": "404: rota não provisionada",
+    "body": "Esta página não existe, ou mudou de lugar.",
+    "back": "Voltar ao início"
+  }
+}

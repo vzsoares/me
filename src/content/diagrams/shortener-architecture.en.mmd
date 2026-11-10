@@ -1,0 +1,23 @@
+flowchart TB
+  user([Browser])
+  subgraph edge[Edge]
+    cf[CloudFront<br/>s.zenhalab.com]
+  end
+  subgraph region[us-east-1]
+    s3[(S3<br/>static front)]
+    apigw[API Gateway<br/>HTTP API]
+    pub[λ public-api<br/>Go, BFF]
+    eng[λ engine<br/>Go, core service]
+    ddb[(DynamoDB<br/>urls table, TTL)]
+    ssm[SSM<br/>Parameter Store]
+  end
+  user -->|GET /| cf
+  user -->|GET /p-xxxxx| cf
+  cf -->|default behavior| s3
+  cf -->|"path p-*"| apigw
+  apigw --> pub
+  pub -->|HTTPS + X-Api-Key| apigw
+  apigw --> eng
+  eng --> ddb
+  pub -.->|API key| ssm
+  eng -.->|API key| ssm

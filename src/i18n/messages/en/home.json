@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Vinicius Zenha: full-stack developer, AWS and Terraform",
+    "description": "Full-stack developer who owns production AWS infrastructure as code. Projects with architecture docs and cost analysis, articles, and experience."
+  },
+  "hero": {
+    "role": "Full-stack developer",
+    "location": "Belo Horizonte, Brazil",
+    "bio": "Full-stack developer at Approva, where I write the Terraform for our AWS account and build the serverless, event-driven backends that run on it. My day-to-day is TypeScript, Fastify, Lambda, ECS and Datadog. Here you'll find my projects with their architecture and costs, what I write, and my resume.",
+    "scroll": "Scroll",
+    "stats": [
+      { "value": "~80%", "label": "AWS bill cut, $5k → $1k a month" },
+      { "value": "4+ yrs", "label": "shipping software in production" },
+      { "value": "2×", "label": "AWS certified" }
+    ]
+  },
+  "tagline": "A good architecture is the one you can explain on one page, run on a small bill, and deploy on a Friday.",
+  "work": {
+    "label": "Selected work",
+    "tags": "IaC / Serverless / Cost",
+    "read": "Read the docs",
+    "repo": "Source",
+    "live": "Live"
+  },
+  "articles": {
+    "label": "Articles",
+    "tags": "Field notes / Numbers",
+    "read": "Read"
+  },
+  "experience": {
+    "label": "Experience",
+    "tags": "Cloud / Backend / Teaching",
+    "current": "Current",
+    "more": "Full experience"
+  }
+}

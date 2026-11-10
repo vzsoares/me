@@ -1,0 +1,77 @@
+import Link from "next/link";
+import { site, socials } from "@/content/site";
+import type { Locale } from "@/i18n/config";
+import { t } from "@/i18n/messages";
+
+export function Footer({ locale }: { locale: Locale }) {
+  const common = t(locale, "common");
+  const year = new Date().getFullYear();
+  const pages = [
+    { href: `/${locale}/`, label: common.nav.home },
+    { href: `/${locale}/#work`, label: common.nav.work },
+    { href: `/${locale}/#articles`, label: common.nav.articles },
+    { href: `/${locale}/about/`, label: common.nav.about },
+  ];
+
+  return (
+    <footer id="contact" className="bg-paper pt-16 pb-24 text-paper-ink lg:pt-24">
+      <div className="page-grid gap-y-12">
+        <div className="col-span-4 lg:col-span-3">
+          <p className="label text-paper-muted">{common.footer.lead}</p>
+        </div>
+        <div className="col-span-4 lg:col-span-9">
+          <p className="text-[clamp(1.5rem,6.4vw,5.5rem)] text-paper-muted leading-[0.95] tracking-[-0.045em]">
+            {common.footer.kicker}
+          </p>
+          <a
+            href={`mailto:${site.email}`}
+            data-cursor="mail"
+            className="link-wipe block w-fit text-[clamp(1.5rem,6.4vw,5.5rem)] leading-[0.95] tracking-[-0.045em]"
+          >
+            {site.email}
+          </a>
+        </div>
+
+        <div className="col-span-2 lg:col-span-3">
+          <p className="label mb-3 text-paper-muted">[ {common.footer.pages} ]</p>
+          <ul className="label space-y-1">
+            {pages.map((page) => (
+              <li key={page.href}>
+                <Link href={page.href} className="link-wipe">
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="col-span-2 lg:col-span-3">
+          <p className="label mb-3 text-paper-muted">[ {common.footer.socials} ]</p>
+          <ul className="label space-y-1">
+            {socials.map((social) => (
+              <li key={social.href}>
+                <a href={social.href} rel="me noopener" target="_blank" className="link-wipe">
+                  {social.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="notch col-span-4 flex min-h-56 flex-col justify-between gap-10 bg-paper-ink p-6 text-fg lg:col-span-6 lg:p-8">
+          <div className="label flex justify-between gap-4 text-fg-muted">
+            <span>me.zenhalab.com</span>
+            <span>{common.footer.built}</span>
+          </div>
+          <div className="flex items-end justify-between gap-4">
+            <span className="font-pixel text-5xl leading-none lg:text-7xl">vz</span>
+            <p className="label text-right text-fg-muted">
+              © {year} {site.name}
+              <br />
+              {common.footer.rights}
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

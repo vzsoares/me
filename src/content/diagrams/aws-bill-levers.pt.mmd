@@ -1,0 +1,12 @@
+flowchart TB
+  bill[Conta AWS mensal<br/>~US$ 5 mil] --> find[Para onde vai?<br/>gasto por serviço]
+  find --> size[Rightsizing<br/>EC2, RDS, IOPS de EBS]
+  find --> keep[Parar de guardar tudo<br/>lifecycle no S3, retenção de logs]
+  find --> old[Sair de versões legadas<br/>Lambda, RDS, ECS]
+  find --> etl[Processar de forma incremental<br/>jobs do Glue]
+  find --> gone[Apagar o que ninguém usa]
+  size --> after[~US$ 1 mil por mês]
+  keep --> after
+  old --> after
+  etl --> after
+  gone --> after

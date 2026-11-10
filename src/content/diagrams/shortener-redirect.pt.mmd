@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant B as Navegador
+  participant CF as CloudFront
+  participant P as public-api λ
+  participant E as engine λ
+  participant D as DynamoDB
+  B->>CF: GET /p-a1B2c
+  CF->>P: encaminha (comportamento p-*)
+  P->>E: GET /engine/url/p-a1B2c (X-Api-Key)
+  E->>D: GetItem(Rash)
+  D-->>E: item ou vazio
+  alt encontrado e válido
+    E-->>P: S200 + destino
+    P-->>B: 307 Location: destino, Cache-Control: no-store
+  else ausente ou expirado
+    E-->>P: DBI404
+    P-->>B: 307 para a página de não encontrado
+  end

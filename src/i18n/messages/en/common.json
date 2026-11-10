@@ -1,0 +1,44 @@
+{
+  "skip": "Skip to content",
+  "nav": {
+    "home": "Index",
+    "work": "Work",
+    "articles": "Articles",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "pt": "Português"
+  },
+  "clock": "Local time in Belo Horizonte",
+  "resume": {
+    "label": "Resume",
+    "en": "Resume (EN)",
+    "pt": "Currículo (PT)",
+    "download": "PDF"
+  },
+  "footer": {
+    "kicker": "contact;",
+    "lead": "Infra, backends, or a cloud bill that grew faster than the product: write to me.",
+    "socials": "Elsewhere",
+    "pages": "Pages",
+    "built": "Static export on Next.js. No trackers, no cookies.",
+    "rights": "All rights reserved."
+  },
+  "preloader": {
+    "cmd": "terraform apply -auto-approve",
+    "line1": "planning 4 pages, 2 locales",
+    "line2": "provisioning me.zenhalab.com",
+    "done": "Apply complete."
+  },
+  "meta": {
+    "description": "Vinicius Zenha, full-stack developer in Belo Horizonte. AWS, Terraform and serverless backends: projects with architecture docs and cost analysis, articles, and experience."
+  },
+  "notFound": {
+    "title": "404: route not provisioned",
+    "body": "This page does not exist, or it moved.",
+    "back": "Back to the index"
+  }
+}
