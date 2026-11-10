@@ -61,7 +61,7 @@ or the light/lavender palette.
 3. Only `transform` and `opacity` animate. Measured CLS is ≤0.011 on every page (target <0.05).
 4. Every page is fully server-rendered (static export). No client-only spinners.
 5. Three.js is used once: a stylized low-poly lobo-guará head (ZenhaLab's animal) on the right of
-   the desktop hero (≥1280px), built from flat-shaded primitives in the site palette with thin
-   spark lines, so there is no model file or license. It loads after the load event, a painted
+   the desktop hero (≥1280px), built from translucent flat-shaded primitives in the site palette, with
+   a glow halo, an orbiting light, a thin ring and spark lines, so there is no model file or license. It loads after the load event, a painted
    frame, the preloader and an idle callback; smaller screens never download it; it stops
    rendering off screen or in a hidden tab, and under reduced motion it draws one still frame.

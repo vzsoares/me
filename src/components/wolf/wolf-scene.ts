@@ -1,20 +1,26 @@
 import {
+  AdditiveBlending,
   BufferGeometry,
+  CanvasTexture,
   ConeGeometry,
-  CylinderGeometry,
   DirectionalLight,
   EdgesGeometry,
   Float32BufferAttribute,
   Group,
   HemisphereLight,
   IcosahedronGeometry,
+  Line,
   LineBasicMaterial,
+  LineLoop,
   LineSegments,
   Mesh,
   MeshStandardMaterial,
   OctahedronGeometry,
   PerspectiveCamera,
+  PointLight,
   Scene,
+  Sprite,
+  SpriteMaterial,
   TetrahedronGeometry,
   Timer,
   WebGLRenderer,
@@ -33,7 +39,7 @@ type Part = {
   mirror?: boolean;
 };
 
-// Stylized maned wolf: tall ears with pale insides, long dark muzzle, pale throat, dark mane ridge.
+// Stylized maned wolf head: tall ears with pale insides, long dark-tipped muzzle, pale throat.
 const parts: Part[] = [
   {
     geometry: new IcosahedronGeometry(0.62, 0),
@@ -84,45 +90,35 @@ const parts: Part[] = [
   {
     geometry: new IcosahedronGeometry(0.36, 0),
     tint: color.fg,
-    position: [0, -0.52, 0.12],
-    scale: [1, 0.8, 0.9],
-  },
-  {
-    geometry: new CylinderGeometry(0.42, 0.56, 0.95, 6),
-    tint: coatDeep,
-    position: [0, -0.86, -0.28],
-    rotation: [0.35, 0, 0],
-  },
-  {
-    geometry: new ConeGeometry(0.17, 0.85, 4),
-    tint: muzzle,
-    position: [0, -0.32, -0.62],
-    rotation: [-0.95, 0, 0],
-  },
-  {
-    geometry: new ConeGeometry(0.13, 0.6, 4),
-    tint: muzzle,
-    position: [0, -0.72, -0.78],
-    rotation: [-1.15, 0, 0],
+    position: [0, -0.5, 0.14],
+    scale: [1, 0.7, 0.9],
   },
 ];
 
+// Vertical center of the parts above, so the head spins around its own middle.
+const HEAD_CENTER_Y = 0.25;
+const HEAD_SCALE = 1.3;
+
 function buildHead(): Group {
   const head = new Group();
-  const edges = new LineBasicMaterial({ color: color.fg, transparent: true, opacity: 0.16 });
+  const edges = new LineBasicMaterial({ color: color.fg, transparent: true, opacity: 0.45 });
   const place = (part: Part, side: 1 | -1) => {
     const mesh = new Mesh(
       part.geometry,
       new MeshStandardMaterial({
         color: part.tint,
+        emissive: part.tint,
+        emissiveIntensity: 0.18,
         flatShading: true,
-        roughness: 0.85,
+        roughness: 0.6,
         metalness: 0,
+        transparent: true,
+        opacity: 0.5,
       }),
     );
     const [x, y, z] = part.position;
     const [rx, ry, rz] = part.rotation ?? [0, 0, 0];
-    mesh.position.set(x * side, y, z);
+    mesh.position.set(x * side, y - HEAD_CENTER_Y, z);
     mesh.rotation.set(rx, ry * side, rz * side);
     if (part.scale) mesh.scale.set(...part.scale);
     mesh.add(new LineSegments(new EdgesGeometry(part.geometry, 1), edges));
@@ -132,16 +128,21 @@ function buildHead(): Group {
     place(part, 1);
     if (part.mirror) place(part, -1);
   }
+  head.scale.setScalar(HEAD_SCALE);
   return head;
+}
+
+function seeded(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 9301 + 49297) % 233280;
+    return state / 233280;
+  };
 }
 
 /** Short radial dashes on a shell around the head; reads as sparks without particles. */
 function buildSparks(count: number, inner: number, spread: number, tint: string, seed: number) {
-  let state = seed;
-  const rand = () => {
-    state = (state * 9301 + 49297) % 233280;
-    return state / 233280;
-  };
+  const rand = seeded(seed);
   const points: number[] = [];
   for (let i = 0; i < count; i++) {
     const theta = rand() * Math.PI * 2;
@@ -153,8 +154,64 @@ function buildSparks(count: number, inner: number, spread: number, tint: string,
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(points, 3));
-  const material = new LineBasicMaterial({ color: tint, transparent: true, opacity: 0.7 });
+  const material = new LineBasicMaterial({
+    color: tint,
+    transparent: true,
+    opacity: 0.7,
+    blending: AdditiveBlending,
+    depthWrite: false,
+  });
   return { lines: new LineSegments(geometry, material), material };
+}
+
+function glowTexture(): CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.35, "rgba(255,255,255,0.35)");
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+  }
+  return new CanvasTexture(canvas);
+}
+
+function glow(texture: CanvasTexture, tint: string, opacity: number) {
+  const material = new SpriteMaterial({
+    map: texture,
+    color: tint,
+    transparent: true,
+    opacity,
+    blending: AdditiveBlending,
+    depthWrite: false,
+  });
+  return { sprite: new Sprite(material), material };
+}
+
+function ring(radius: number, tint: string, opacity: number): LineLoop {
+  const points: number[] = [];
+  const segments = 96;
+  for (let i = 0; i < segments; i++) {
+    const a = (i / segments) * Math.PI * 2;
+    points.push(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new Float32BufferAttribute(points, 3));
+  return new LineLoop(
+    geometry,
+    new LineBasicMaterial({
+      color: tint,
+      transparent: true,
+      opacity,
+      blending: AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
 }
 
 export type WolfHandle = {
@@ -174,20 +231,39 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 0.25, 7);
+  camera.position.set(0, 0.15, 6.5);
   camera.lookAt(0, 0, 0);
 
-  scene.add(new HemisphereLight(color.fg, color.ink, 0.9));
-  const key = new DirectionalLight(color.fg, 1.6);
+  scene.add(new HemisphereLight(color.fg, color.ink, 0.8));
+  const key = new DirectionalLight(color.fg, 1.4);
   key.position.set(-2.5, 3, 4);
-  const rim = new DirectionalLight(color.accent, 1.2);
+  const rim = new DirectionalLight(color.accent, 1.4);
   rim.position.set(3, 1, -3);
-  scene.add(key, rim);
+  // Orbiting light: moving highlights across the facets, with a visible bead marking it.
+  const orbit = new PointLight(color.accent, 8, 6, 1.5);
+  scene.add(key, rim, orbit);
+
+  const texture = glowTexture();
+  const halo = glow(texture, color.accent, 0.38);
+  halo.sprite.scale.setScalar(4.4);
+  halo.sprite.position.set(0, 0, -1.2);
+  const bead = glow(texture, color.fg, 0.9);
+  bead.sprite.scale.setScalar(0.32);
 
   const head = buildHead();
-  const near = buildSparks(46, 1.45, 0.45, color.accent, 7);
-  const far = buildSparks(28, 1.95, 0.5, color.fg, 13);
-  scene.add(head, near.lines, far.lines);
+  const near = buildSparks(56, 1.55, 0.4, color.accent, 7);
+  const far = buildSparks(34, 1.95, 0.35, color.fg, 13);
+  const orbitRing = ring(1.5, color.accent, 0.3);
+  orbitRing.rotation.set(1.2, 0, 0.3);
+  scene.add(halo.sprite, head, near.lines, far.lines, orbitRing, bead.sprite);
+
+  const place = (t: number) => {
+    const x = Math.cos(t * 0.8) * 1.9;
+    const z = Math.sin(t * 0.8) * 1.9;
+    const y = Math.sin(t * 0.55) * 0.7;
+    orbit.position.set(x, y, z);
+    bead.sprite.position.set(x, y, z);
+  };
 
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -202,6 +278,7 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
 
   head.rotation.y = -0.6;
   near.lines.rotation.y = 0.4;
+  place(1.2);
   resize();
 
   const timer = new Timer();
@@ -214,8 +291,11 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
     near.lines.rotation.y -= dt * 0.22;
     near.lines.rotation.x = Math.sin(t * 0.3) * 0.15;
     far.lines.rotation.y += dt * 0.12;
-    near.material.opacity = 0.5 + 0.35 * Math.sin(t * 2.1);
-    far.material.opacity = 0.22 + 0.16 * Math.sin(t * 1.3 + 1);
+    orbitRing.rotation.z += dt * 0.3;
+    near.material.opacity = 0.55 + 0.35 * Math.sin(t * 2.1);
+    far.material.opacity = 0.3 + 0.2 * Math.sin(t * 1.3 + 1);
+    halo.material.opacity = 0.32 + 0.1 * Math.sin(t * 0.9);
+    place(t + 1.2);
     renderer.render(scene, camera);
   };
 
@@ -233,13 +313,14 @@ export function mountWolf(canvas: HTMLCanvasElement, animated: boolean): WolfHan
       renderer.setAnimationLoop(null);
       observer.disconnect();
       scene.traverse((node) => {
-        if (node instanceof Mesh || node instanceof LineSegments) {
+        if (node instanceof Mesh || node instanceof Line || node instanceof Sprite) {
           node.geometry.dispose();
           const material = node.material;
           if (Array.isArray(material)) for (const m of material) m.dispose();
           else material.dispose();
         }
       });
+      texture.dispose();
       renderer.dispose();
     },
   };
