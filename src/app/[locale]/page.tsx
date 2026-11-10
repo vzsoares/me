@@ -143,8 +143,8 @@ export default async function Home({ params }: Props) {
                   data-parallax={drift[index % drift.length]}
                   className={`col-span-4 ${offsets[index % offsets.length]}`}
                 >
-                  <article className="group">
-                    <h3 className="text-2xl tracking-tight lg:text-3xl">
+                  <article className="group transition-transform duration-500 ease-[var(--ease-out-expo)] motion-safe:focus-within:-translate-y-2 motion-safe:hover:-translate-y-2">
+                    <h3 className="text-2xl tracking-tight transition-colors duration-300 group-focus-within:text-accent group-hover:text-accent lg:text-3xl">
                       <Link
                         href={href}
                         data-cursor={external ? `${home.work.repo} ↗` : home.work.read}
@@ -163,7 +163,7 @@ export default async function Home({ params }: Props) {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="text-accent opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100"
                       >
                         +
                       </span>
@@ -173,9 +173,9 @@ export default async function Home({ params }: Props) {
                       tabIndex={-1}
                       aria-hidden="true"
                       {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                      className="mt-3 block overflow-hidden border border-line transition-colors duration-300 group-hover:border-accent"
+                      className="mt-3 block overflow-hidden border border-line transition-colors duration-300 group-focus-within:border-accent group-hover:border-accent"
                     >
-                      <div className="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]">
+                      <div className="transition-transform duration-700 ease-[var(--ease-out-expo)] motion-safe:group-hover:scale-[1.03]">
                         <Cover spec={project.cover} label={project.name} scrub />
                       </div>
                     </Link>
