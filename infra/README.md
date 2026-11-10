@@ -11,9 +11,10 @@ with a short-lived OIDC role scoped to this bucket and distribution; no AWS keys
 | `functions/viewer-request.js` | `/` → `/en/` (302), `/x/` → `/x/index.html`, `/x` → `/x/` (301) |
 | `certificate.tf` | ACM certificate in us-east-1, validated through Cloudflare DNS |
 | `dns.tf` | `me.zenhalab.com` CNAME, grey cloud |
-| `github.tf` | GitHub OIDC provider (optional) and the deploy role |
+| `github.tf` | The deploy role, trusting labinfra's GitHub OIDC provider |
 
-State lives in the shared bucket from `vzsoares/infra` with S3-native locking (`use_lockfile`).
+Prerequisite: [labinfra](https://github.com/vzsoares/labinfra) applied (`bootstrap/` for the state
+bucket, `account/` for the GitHub OIDC provider). State lives at `me/site.tfstate` in that bucket.
 
 ## First apply
 
@@ -38,11 +39,9 @@ echo "${#CLOUDFLARE_API_TOKEN} chars"
 export AWS_PROFILE=default
 aws sts get-caller-identity \
   --query Account --output text
-aws iam list-open-id-connect-providers
 ```
 
-If a `token.actions.githubusercontent.com` provider is listed, put its ARN in
-`github_oidc_provider_arn`. Then:
+Then:
 
 ```sh
 tofu -chdir=infra init \

@@ -34,9 +34,3 @@ variable "github_deploy_branch" {
   type    = string
   default = "main"
 }
-
-variable "github_oidc_provider_arn" {
-  description = "Existing token.actions.githubusercontent.com provider; leave empty to create one (one per account)."
-  type        = string
-  default     = ""
-}

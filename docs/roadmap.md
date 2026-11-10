@@ -9,7 +9,6 @@ manual (see `infra/README.md`). Next:
 
 - A project page about the site's own pipeline (dogfooding).
 - CloudFront access logs or real-user metrics, if traffic justifies the cost.
-- Move the GitHub OIDC provider into `vzsoares/infra` once that repo is on OpenTofu.
 
 ## Results dashboards
 

@@ -1,4 +1,2 @@
 # cp terraform.tfvars.example terraform.tfvars (gitignored) and fill in.
 aws_account_id = "REPLACE_aws_account_id"
-# Set when the account already has a GitHub OIDC provider (aws iam list-open-id-connect-providers).
-# github_oidc_provider_arn = "arn:aws:iam::<account>:oidc-provider/token.actions.githubusercontent.com"
