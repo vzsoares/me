@@ -60,8 +60,12 @@ or the light/lavender palette.
    JS never runs, a CSS fallback reveals content at 3.5s.
 3. Only `transform` and `opacity` animate. Measured CLS is ≤0.011 on every page (target <0.05).
 4. Every page is fully server-rendered (static export). No client-only spinners.
-5. Three.js is used once: a stylized low-poly lobo-guará head (ZenhaLab's animal) on the right of
-   the desktop hero (≥1280px), built from translucent flat-shaded primitives in the site palette, with
-   a glow halo, an orbiting light, a solid ring and a few bold streaks, so there is no model file or license. It loads after the load event, a painted
-   frame, the preloader and an idle callback; smaller screens never download it; it stops
-   rendering off screen or in a hidden tab, and under reduced motion it draws one still frame.
+5. Three.js is used once: an original edge-line hologram of a lobo-guará head (ZenhaLab's animal)
+   on the right of the desktop hero (≥1280px). A hand-placed convex hull (skull and muzzle plus two
+   ears) gives a few bold orange creases (stub edges are pruned), faint back edges show through,
+   off-white strokes mark the eyes, jaw and inner ears, and the faces are barely tinted. There are
+   no lights, glow or particles: motion comes from the lines, which assemble bottom-up, spin slowly
+   and glitch briefly (sideways jolt plus an off-white split copy) every few seconds, or on click.
+   It loads after the load event, a painted frame, the preloader and an idle callback; shaders
+   compile with `compileAsync`; smaller screens never download it; it stops rendering off screen
+   or in a hidden tab; under reduced motion it draws one still frame and ignores clicks.

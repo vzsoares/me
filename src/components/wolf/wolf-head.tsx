@@ -64,7 +64,12 @@ export function WolfHead() {
       try {
         const { mountWolf } = await import("./wolf-scene");
         if (disposed) return;
-        handle = mountWolf(node, media.matches);
+        const mounted = await mountWolf(node, media.matches);
+        if (disposed) {
+          mounted.dispose();
+          return;
+        }
+        handle = mounted;
         setReady(true);
         observer.observe(node);
       } catch {
@@ -90,6 +95,25 @@ export function WolfHead() {
 
     queue();
     wide.addEventListener("change", queue);
+    // Clicking the head itself (not the empty canvas around it) makes it buzz.
+    const toDevice = (event: MouseEvent): [number, number] => {
+      const rect = node.getBoundingClientRect();
+      return [
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1,
+      ];
+    };
+    const onMove = (event: PointerEvent) => {
+      const over = handle?.hits(...toDevice(event)) ?? false;
+      if (over && media.matches) node.dataset.cursor = "buzz";
+      else delete node.dataset.cursor;
+      node.style.cursor = over && media.matches ? "pointer" : "";
+    };
+    const onClick = (event: MouseEvent) => {
+      if (handle?.hits(...toDevice(event))) handle.buzz();
+    };
+    node.addEventListener("pointermove", onMove);
+    node.addEventListener("click", onClick);
     document.addEventListener("visibilitychange", sync);
     media.addEventListener("change", remount);
 
@@ -99,6 +123,8 @@ export function WolfHead() {
       cancelBoot();
       cancelIdle();
       observer.disconnect();
+      node.removeEventListener("pointermove", onMove);
+      node.removeEventListener("click", onClick);
       document.removeEventListener("visibilitychange", sync);
       media.removeEventListener("change", remount);
       wide.removeEventListener("change", queue);
