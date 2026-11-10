@@ -21,7 +21,7 @@ function strip(url: string): string {
 }
 
 function link(url: string, label = strip(url)): string {
-  const href = /^(https?|mailto):/.test(url) ? url : `https://${url}`;
+  const href = /^(https?|mailto|tel):/.test(url) ? url : `https://${url}`;
   return `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
 }
 
@@ -111,7 +111,7 @@ li::marker { color: #b4520f; }
   </div>
   <div class="contacts">
     <p>${e(resume.portfolio[locale])}: ${link(`${site.url}/${locale}/`, strip(site.url))}</p>
-    <p>${link(`mailto:${site.email}`, site.email)}</p>
+    <p>${link(`mailto:${site.email}`, site.email)} · ${link(resume.phone.href, resume.phone.label)}</p>
     <p>${link(site.links.linkedin)} · ${link(site.links.github)}</p>
     <p>${e(resume.location[locale])}</p>
   </div>

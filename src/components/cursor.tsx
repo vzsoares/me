@@ -5,7 +5,7 @@ import { gsap, MOTION_OK } from "@/lib/motion";
 
 const QUERY = `(pointer: fine) and ${MOTION_OK}`;
 
-/** Crosshair that trails the pointer and shows the `data-cursor` label of what it hovers. */
+/** Crosshair locked to the pointer and shows the `data-cursor` label of what it hovers. */
 export function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState("");
@@ -21,8 +21,8 @@ export function Cursor() {
     const enable = () => {
       setActive(true);
       document.documentElement.classList.add("custom-cursor-on");
-      const x = gsap.quickTo(node, "x", { duration: 0.35, ease: "power3" });
-      const y = gsap.quickTo(node, "y", { duration: 0.35, ease: "power3" });
+      const x = gsap.quickSetter(node, "x", "px");
+      const y = gsap.quickSetter(node, "y", "px");
       const move = (event: PointerEvent) => {
         x(event.clientX);
         y(event.clientY);
