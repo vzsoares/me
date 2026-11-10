@@ -2,21 +2,14 @@
 
 Not built in the first pass. Nothing launches half-done: the site goes live in one release.
 
-## Deploy: S3 + CloudFront via GitHub Actions
+## Deploy follow-ups
 
-- The site's own Terraform in `infra/`: private S3 bucket with Origin Access Control, CloudFront
-  with an ACM certificate for `me.zenhalab.com`, a CloudFront Function for the `/` → `/en/`
-  redirect and `index.html` rewrites, security response headers, and the Route 53 record.
-- GitHub Actions with an **OIDC role** (no long-lived keys), scoped to the bucket and the
-  distribution.
-- Cache-safe three-pass sync: `_next/static/` first with `max-age=31536000, immutable`, then
-  everything else with `max-age=0, must-revalidate` and `--delete`, then prune old static assets.
-  Finish with a CloudFront invalidation of HTML paths.
-- Upload `public/resume/*.pdf` with `Content-Type: application/pdf` and
-  `Content-Disposition: inline`, so the resume opens in the visitor's browser tab instead of
-  downloading.
-- PRs run `bun run check` only; `main` deploys.
-- Write it up as its own project page (the site documenting its own pipeline).
+The stack and pipeline are built (`infra/`, `.github/workflows/deploy.yml`); applying them is
+manual (see `infra/README.md`). Next:
+
+- A project page about the site's own pipeline (dogfooding).
+- CloudFront access logs or real-user metrics, if traffic justifies the cost.
+- Move the GitHub OIDC provider into `vzsoares/infra` once that repo is on OpenTofu.
 
 ## Results dashboards
 

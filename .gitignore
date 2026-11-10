@@ -6,3 +6,7 @@ next-env.d.ts
 .DS_Store
 docs/screens/
 test-results/
+infra/.terraform/
+infra/*.tfstate*
+infra/backend.hcl
+infra/terraform.tfvars

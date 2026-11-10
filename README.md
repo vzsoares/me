@@ -24,6 +24,8 @@ bun run resume          # print the EN/PT resume PDFs into public/resume/ (fails
 | `src/content/` | All copy and data: profile, experience, projects (doc pages as typed blocks), articles, diagrams |
 | `src/i18n/messages/{en,pt}/` | UI strings per namespace (`common`, `home`, `about`, `doc`) |
 | `src/components/` | UI; `page-motion.tsx` owns every entrance animation |
+| `infra/` | OpenTofu: S3, CloudFront, ACM, Cloudflare DNS, GitHub OIDC deploy role (see `infra/README.md`) |
+| `.github/workflows/deploy.yml` | PR: check + infra validate. `main`: also the cache-safe deploy |
 | `docs/design.md` | Visual and motion decisions |
 | `docs/roadmap.md` | What is planned but not built |
 

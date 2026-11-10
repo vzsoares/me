@@ -54,6 +54,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["infra/functions/*.js"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off"
+          }
+        }
+      }
     }
   ]
 }

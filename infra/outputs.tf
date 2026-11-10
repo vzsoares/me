@@ -1,0 +1,13 @@
+output "site_url" {
+  value = "https://${var.domain_name}/"
+}
+
+output "github_variables" {
+  description = "Set these as repository variables (Settings → Secrets and variables → Actions → Variables)."
+  value = {
+    AWS_DEPLOY_ROLE_ARN = aws_iam_role.deploy.arn
+    AWS_REGION          = var.aws_region
+    SITE_BUCKET         = aws_s3_bucket.site.bucket
+    CLOUDFRONT_ID       = aws_cloudfront_distribution.site.id
+  }
+}
