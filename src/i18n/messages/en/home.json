@@ -14,7 +14,7 @@
       { "value": "2×", "label": "AWS certified" }
     ]
   },
-  "tagline": "I don't really like quotes, but since you are here, do not forget to enjoy the ride!",
+  "tagline": "I don’t really like quotes, but since you are here, do not forget to enjoy the ride!",
   "work": {
     "label": "Selected work",
     "tags": "IaC / Serverless / Cost",
