@@ -62,10 +62,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="notch col-span-4 flex min-h-56 flex-col justify-between gap-10 bg-paper-ink p-6 text-fg lg:col-span-6 lg:p-8">
-          <div className="label flex justify-between gap-4 text-fg-muted">
-            <span>me.zenhalab.com</span>
-            <span>{common.footer.built}</span>
-          </div>
+          <p className="label text-fg-muted">me.zenhalab.com</p>
           <div className="flex items-end justify-between gap-4">
             <span className="font-pixel text-5xl leading-none lg:text-7xl">vz</span>
             <p className="label text-right text-fg-muted">
