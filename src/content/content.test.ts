@@ -4,6 +4,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "@/i18n/config";
 import { DIAGRAM_HASH_PATTERN } from "@/lib/diagram-config";
+import { resumeHash, resumeLockPath } from "@/lib/resume-lock";
+import { escapeHtml } from "@/lib/resume-template";
 import { color } from "@/lib/tokens";
 import { articles } from "./articles";
 import { projects } from "./projects";
@@ -74,10 +76,19 @@ describe("content", () => {
     expect(rendered.filter((file) => !sources.includes(file))).toEqual([]);
   });
 
-  test("resume PDFs exist for both languages", () => {
-    for (const path of Object.values(site.resume)) {
-      expect(existsSync(join(root, "public", path))).toBe(true);
+  test("resume PDFs exist, fit on one page, and match current content (else `bun run resume`)", () => {
+    const lock: unknown = JSON.parse(readFileSync(resumeLockPath, "utf8"));
+    for (const locale of locales) {
+      const pdf = readFileSync(join(root, "public", site.resume[locale])).toString("latin1");
+      expect(pdf.match(/\/Type\s*\/Page\b/g)?.length).toBe(1);
+      expect(lock).toHaveProperty(locale, resumeHash(locale));
     }
+  });
+
+  test("resume template escapes content", () => {
+    expect(escapeHtml(`<a href="x">&'</a>`)).toBe(
+      "&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;",
+    );
   });
 
   test("project and article slugs are unique", () => {

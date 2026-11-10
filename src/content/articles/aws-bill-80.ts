@@ -26,7 +26,7 @@ const lifecycle = `resource "aws_s3_bucket_lifecycle_configuration" "exports" {
 export const awsBill80: Article = {
   slug: "cutting-an-aws-bill-by-80-percent",
   date: "2026-11-09",
-  draft: true,
+  draft: false,
   cover: { glyph: "-80%", seed: 5, hue: "accent" },
   tags: ["AWS", "FinOps", "Terraform"],
   title: {

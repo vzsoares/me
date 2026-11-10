@@ -12,6 +12,7 @@ bun run check           # lint + typecheck + tests + static build into out/
 bun run start           # serve out/ on http://localhost:4173
 bun run screens         # Playwright pass at 1280/390px, EN/PT, reduced motion on/off → docs/screens/
 bun run diagrams        # render src/content/diagrams/*.mmd to static SVG
+bun run resume          # print the EN/PT resume PDFs into public/resume/ (fails past one A4 page)
 ```
 
 ## Layout
@@ -32,5 +33,8 @@ bun run diagrams        # render src/content/diagrams/*.mmd to static SVG
   project in `src/content/projects/index.ts`. Sections become the sticky index.
 - **Article:** add a module to `src/content/articles/` and list it in `index.ts`. `draft: true`
   shows a Draft tag, adds `noindex` and keeps it out of the sitemap.
+- **Resume:** it is built from `src/content/experience.ts` plus `src/content/resume.ts` (summary,
+  projects) through `src/lib/resume-template.ts`. Run `bun run resume` after changing either; a
+  test fails if the committed PDFs are stale or longer than one page.
 - **Diagram:** write `src/content/diagrams/<id>.{en,pt}.mmd`, run `bun run diagrams`, and reference
   it with a `{ kind: "diagram", id }` block. A test fails if a rendered SVG is stale.

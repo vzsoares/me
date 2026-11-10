@@ -9,3 +9,4 @@ for commands and layout, docs/design.md for visual/motion rules, docs/roadmap.md
 - The repo may be public: no private details, no secrets, nothing that hasn't happened yet.
 - Motion only through `PageMotion` data attributes; everything must work with reduced motion.
 - After editing a `.mmd`, run `bun run diagrams` (a test checks freshness).
+- After editing experience or resume content, run `bun run resume` (one-page gate + freshness test).

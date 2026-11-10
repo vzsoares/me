@@ -18,7 +18,7 @@
     "label": "Currículo",
     "en": "Resume (EN)",
     "pt": "Currículo (PT)",
-    "download": "PDF"
+    "open": "Abrir PDF"
   },
   "footer": {
     "kicker": "contato;",
