@@ -95,14 +95,16 @@ export default async function About({ params }: Props) {
                       </p>
                     </div>
                     <ul className="mt-3 space-y-2 text-fg-muted text-sm leading-relaxed">
-                      {role.bullets[locale].map((bullet) => (
-                        <li key={bullet} className="grid grid-cols-[1.25rem_1fr]">
-                          <span aria-hidden="true" className="text-accent">
-                            ▪
-                          </span>
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
+                      {[...role.bullets[locale], ...(role.siteBullets?.[locale] ?? [])].map(
+                        (bullet) => (
+                          <li key={bullet} className="grid grid-cols-[1.25rem_1fr]">
+                            <span aria-hidden="true" className="text-accent">
+                              ▪
+                            </span>
+                            <span>{bullet}</span>
+                          </li>
+                        ),
+                      )}
                     </ul>
                     {role.skills.length > 0 ? (
                       <ul className="mt-4 flex flex-wrap gap-1.5">

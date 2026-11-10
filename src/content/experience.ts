@@ -6,6 +6,8 @@ export type Role = {
   end?: string;
   kind: Localized;
   bullets: Localized<string[]>;
+  /** Shown on the site but left off the resume, which has to fit one page. */
+  siteBullets?: Localized<string[]>;
   skills: string[];
 };
 
@@ -30,15 +32,23 @@ export const experience: Company[] = [
             "Led an AWS cost-optimization effort that cut the monthly bill by ~80%, from ~$5k to ~$1k: rightsizing EC2, RDS and EBS IOPS, S3 and CloudWatch retention, upgrades off legacy Lambda, RDS and ECS versions, and incremental parsing in Glue jobs.",
             "Own the company's infrastructure as code: Terraform across ECS on Graviton, Lambda, API Gateway, SQS, S3 and CloudFront, deployed through Bitbucket Pipelines.",
             "Design backend services and APIs (auth, integrations, business logic) on a serverless, event-driven architecture with Fastify and FastAPI, typed end to end with TypeScript and Zod.",
-            "Build and operate the company's production conversational-AI service in TypeScript, with tracing and log correlation in Datadog and OpenTelemetry.",
+            "Built and operate Nexa, Approva's production conversational-AI platform (OpenAI Agents SDK, TypeScript) that recovers abandoned credit applications over WhatsApp and a web widget, with tracing and log correlation in Datadog and OpenTelemetry.",
             "Maintain the multi-tenant front ends: the marketplace, credit-analysis forms, dashboards and the React Native app.",
           ],
           pt: [
             "Liderei uma frente de otimização de custos na AWS que cortou a conta mensal em ~80%, de ~US$ 5 mil para ~US$ 1 mil: rightsizing de EC2, RDS e IOPS de EBS, retenção no S3 e no CloudWatch, saída de versões legadas de Lambda, RDS e ECS, e parsing incremental em jobs do Glue.",
             "Sou responsável pela infraestrutura como código da empresa: Terraform em ECS com Graviton, Lambda, API Gateway, SQS, S3 e CloudFront, com deploy pelo Bitbucket Pipelines.",
             "Projeto serviços e APIs de backend (autenticação, integrações, regras de negócio) em arquitetura serverless orientada a eventos com Fastify e FastAPI, tipados de ponta a ponta com TypeScript e Zod.",
-            "Construo e opero o serviço de IA conversacional da empresa em produção, em TypeScript, com tracing e correlação de logs no Datadog e OpenTelemetry.",
+            "Construí e opero a Nexa, plataforma de IA conversacional da Approva em produção (OpenAI Agents SDK, TypeScript) que recupera análises de crédito abandonadas via WhatsApp e widget web, com tracing e correlação de logs no Datadog e OpenTelemetry.",
             "Mantenho os front-ends multi-tenant: o marketplace, os formulários de análise de crédito, dashboards e o app React Native.",
+          ],
+        },
+        siteBullets: {
+          en: [
+            "Architected and provisioned the infrastructure for Task-flow, an internal Django + Playwright RPA service.",
+          ],
+          pt: [
+            "Arquitetei e provisionei a infraestrutura do Task-flow, um serviço interno de RPA em Django + Playwright.",
           ],
         },
         skills: [
