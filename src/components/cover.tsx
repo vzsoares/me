@@ -19,11 +19,14 @@ function random(seed: number) {
   };
 }
 
+type Props = { spec: CoverSpec; label: string; scrub?: boolean };
+
 /**
  * Deterministic "rack" of cells: a dense band reads like provisioned capacity, the rest like idle
- * slots. Same seed, same picture, on the server and in every build.
+ * slots. Same seed, same picture, on the server and in every build. `scrub` ties the lit cells to
+ * scroll position instead of a one-off reveal.
  */
-export function Cover({ spec, label }: { spec: CoverSpec; label: string }) {
+export function Cover({ spec, label, scrub = false }: Props) {
   const rand = random(spec.seed);
   const tint = hues[spec.hue];
   const band = Math.floor(rand() * 6) + 4;
@@ -42,13 +45,14 @@ export function Cover({ spec, label }: { spec: CoverSpec; label: string }) {
       viewBox={`0 0 ${COLS * CELL} ${ROWS * CELL}`}
       role="img"
       aria-label={label}
-      data-cells
+      data-cells={scrub ? "scrub" : ""}
       className="block aspect-[8/5] w-full bg-ink-raised"
     >
       {cells.map((cell) => (
         <rect
           key={`${cell.x}-${cell.y}`}
           data-cell
+          data-lit={cell.lit ? "" : undefined}
           x={cell.x * CELL + 1}
           y={cell.y * CELL + 1}
           width={CELL - 2}

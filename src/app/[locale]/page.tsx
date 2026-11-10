@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const offsets = ["lg:mt-0", "lg:mt-40", "lg:mt-20"];
+// Scroll speed per card; the middle card drifts most so the stagger opens up while scrolling.
+const drift = ["0.5", "1.4", "0.9"];
 
 export default async function Home({ params }: Props) {
   const { locale } = await params;
@@ -114,65 +116,85 @@ export default async function Home({ params }: Props) {
 
       <section aria-labelledby="work" className="pb-28 lg:pb-40">
         <SectionHead id="work" index="01 / 03" label={home.work.label} tags={home.work.tags} />
-        <ul className="page-grid gap-y-16">
-          {projects.map((project, index) => {
-            const href = project.doc
-              ? localePath(locale, `projects/${project.slug}`)
-              : project.repo;
-            const external = !project.doc;
-            return (
-              <li key={project.slug} className={`col-span-4 ${offsets[index % offsets.length]}`}>
-                <article className="group">
-                  <h3 className="text-2xl tracking-tight lg:text-3xl">
+        <div>
+          <div data-progress className="sticky top-0 z-10 mb-10 bg-ink/85 backdrop-blur-md">
+            <div className="page-grid label h-8 items-center text-fg-subtle">
+              <span className="col-span-2 lg:col-span-3">[ {home.work.progress} ]</span>
+              <span
+                data-progress-count
+                className="col-span-2 text-right text-fg tabular-nums lg:col-span-9"
+              >
+                100%
+              </span>
+            </div>
+            <div className="h-px bg-line">
+              <div data-progress-bar className="h-px origin-left bg-accent" />
+            </div>
+          </div>
+          <ul className="page-grid gap-y-16">
+            {projects.map((project, index) => {
+              const href = project.doc
+                ? localePath(locale, `projects/${project.slug}`)
+                : project.repo;
+              const external = !project.doc;
+              return (
+                <li
+                  key={project.slug}
+                  data-parallax={drift[index % drift.length]}
+                  className={`col-span-4 ${offsets[index % offsets.length]}`}
+                >
+                  <article className="group">
+                    <h3 className="text-2xl tracking-tight lg:text-3xl">
+                      <Link
+                        href={href}
+                        data-cursor={external ? `${home.work.repo} ↗` : home.work.read}
+                        {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                        className="link-wipe"
+                      >
+                        {project.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-fg-muted text-sm leading-relaxed">
+                      {project.summary[locale]}
+                    </p>
+                    <p className="label mt-4 flex items-center justify-between text-fg-subtle">
+                      <span>
+                        {project.year} · {project.doc ? home.work.read : `${home.work.repo} ↗`}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      >
+                        +
+                      </span>
+                    </p>
                     <Link
                       href={href}
-                      data-cursor={external ? `${home.work.repo} ↗` : home.work.read}
-                      {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                      className="link-wipe"
-                    >
-                      {project.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-fg-muted text-sm leading-relaxed">
-                    {project.summary[locale]}
-                  </p>
-                  <p className="label mt-4 flex items-center justify-between text-fg-subtle">
-                    <span>
-                      {project.year} · {project.doc ? home.work.read : `${home.work.repo} ↗`}
-                    </span>
-                    <span
+                      tabIndex={-1}
                       aria-hidden="true"
-                      className="text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                      className="mt-3 block overflow-hidden border border-line transition-colors duration-300 group-hover:border-accent"
                     >
-                      +
-                    </span>
-                  </p>
-                  <Link
-                    href={href}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                    className="mt-3 block overflow-hidden border border-line transition-colors duration-300 group-hover:border-accent"
-                  >
-                    <div className="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]">
-                      <Cover spec={project.cover} label={project.name} />
-                    </div>
-                  </Link>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {project.stack.map((item) => (
-                      <li
-                        key={item}
-                        className="label border border-line px-1.5 py-0.5 text-fg-muted"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
+                      <div className="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]">
+                        <Cover spec={project.cover} label={project.name} scrub />
+                      </div>
+                    </Link>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {project.stack.map((item) => (
+                        <li
+                          key={item}
+                          className="label border border-line px-1.5 py-0.5 text-fg-muted"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="articles" className="pb-28 lg:pb-40">

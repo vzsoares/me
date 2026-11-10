@@ -20,7 +20,8 @@
     "tags": "IaC / Serverless / Custo",
     "read": "Ler a documentação",
     "repo": "Código",
-    "live": "No ar"
+    "live": "No ar",
+    "progress": "provisionando"
   },
   "articles": {
     "label": "Artigos",

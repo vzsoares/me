@@ -20,7 +20,8 @@
     "tags": "IaC / Serverless / Cost",
     "read": "Read the docs",
     "repo": "Source",
-    "live": "Live"
+    "live": "Live",
+    "progress": "provisioning"
   },
   "articles": {
     "label": "Articles",

@@ -8,7 +8,8 @@ let firstMount = true;
 /**
  * Owns every entrance animation on a page. Markup opts in with data attributes:
  * `data-hero` (intro, after the preloader), `data-split` (masked line reveal),
- * `data-reveal` (fade up), `data-scramble` (mono text decode) and `data-cells` (cover grid).
+ * `data-reveal` (fade up), `data-scramble` (mono text decode), `data-cells` (cover grid; "scrub"
+ * ties it to scroll), `data-parallax` (scroll-linked drift, value = speed) and `data-progress`.
  */
 export function PageMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -115,7 +116,53 @@ export function PageMotion({ children }: { children: ReactNode }) {
           });
         }
 
-        for (const node of q("[data-cells]")) {
+        for (const node of q("[data-parallax]")) {
+          const speed = Number(node.getAttribute("data-parallax")) || 0;
+          gsap.fromTo(
+            node,
+            { y: speed * 60 },
+            {
+              y: -speed * 60,
+              ease: "none",
+              scrollTrigger: { trigger: node, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
+
+        for (const node of q('[data-cells="scrub"]')) {
+          gsap.from(node.querySelectorAll("[data-lit]"), {
+            opacity: 0.06,
+            ease: "none",
+            stagger: { each: 0.01, from: "random" },
+            scrollTrigger: { trigger: node, start: "top 95%", end: "center 40%", scrub: 0.4 },
+          });
+        }
+
+        for (const node of q("[data-progress]")) {
+          const bar = node.querySelector("[data-progress-bar]");
+          const count = node.querySelector("[data-progress-count]");
+          const section = node.closest("section") ?? node;
+          gsap.fromTo(
+            bar,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top 40%",
+                end: "bottom 70%",
+                scrub: true,
+                onUpdate: (self) => {
+                  if (count)
+                    count.textContent = `${String(Math.round(self.progress * 100)).padStart(3, "0")}%`;
+                },
+              },
+            },
+          );
+        }
+
+        for (const node of q('[data-cells]:not([data-cells="scrub"])')) {
           const cells = node.querySelectorAll("[data-cell]");
           gsap.from(cells, {
             opacity: 0,

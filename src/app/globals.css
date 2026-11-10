@@ -123,6 +123,10 @@
   }
 }
 
+.motion-ok [data-progress-bar] {
+  transform: scaleX(0);
+}
+
 .preloader {
   animation: preloader-fallback 0.01s 4s forwards;
 }

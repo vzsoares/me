@@ -33,6 +33,7 @@ idea we kept has a job in that story.
 | Hover `+` and cursor | `+` on project cards; a crosshair cursor with a mono label (`Read the docs`, `Copy`, `PDF`) | Labels say what a click will do. Fine pointers only, never with reduced motion |
 | Light inversion | The footer flips to ZenhaLab warm paper with a notched ink panel | A clear "end of document", and it ties the site to the ZenhaLab brand |
 | Page transitions | A panel wipe on client navigations (not on first load) | Keeps navigation feeling continuous without Barba; App Router + one GSAP tween |
+| Scroll-driven work section | Cards drift at different speeds, cover cells light up with scroll position, and a sticky `provisioning 000→100%` bar tracks progress through the list | Ties the "provisioned capacity" cover idea to the reader's own progress; scrubbed, so scrolling back reverses it |
 | Smooth scroll | Not taken: native scrolling | Wheel and trackpad keep the speed the visitor set in their OS |
 
 What we did **not** take: their logo, wordmark, brackets, barcodes, copy, project grid proportions,
