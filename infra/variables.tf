@@ -32,5 +32,5 @@ variable "github_repository" {
 
 variable "github_deploy_branch" {
   type    = string
-  default = "main"
+  default = "prod"
 }

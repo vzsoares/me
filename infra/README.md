@@ -55,8 +55,17 @@ The certificate waits for DNS validation, so the first apply takes a few minutes
 
 ## Wire up GitHub
 
-1. Create the repo (`vzsoares/me`), push `main`.
-2. Settings → Environments → create `production`.
-3. Settings → Secrets and variables → Actions → Variables: add the four values from
-   `github_variables`.
-4. The next push to `main` runs check → infra validate → deploy.
+Branches are `dev` and `prod`. Only `prod` deploys; the IAM trust accepts only that branch.
+No GitHub environment is used (the OIDC `sub` must stay `ref:refs/heads/prod`).
+
+Now (CI only, no deploy, no AWS access):
+
+1. Create the repo: `gh repo create vzsoares/me --private --source . --remote origin`.
+2. Push `dev`: `git push -u origin dev`. CI runs check + infra validate.
+
+At launch, after the apply above:
+
+1. Settings → Secrets and variables → Actions → Variables (repository level): add the
+   four values from `github_variables`.
+2. Push `prod`. The run goes check → infra validate → deploy.
+3. Make the repo public: `gh repo edit vzsoares/me --visibility public`.
