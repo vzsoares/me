@@ -7,7 +7,7 @@ export const shortenerPt: DocBody = {
     { label: "Ano", value: "2024 → 2025" },
     { label: "Papel", value: "Design, código, infra" },
     { label: "Status", value: "Desativado, v1.4.1" },
-    { label: "Custo estimado", value: "~US$ 0,20 / mês" },
+    { label: "Custo", value: "~US$ 0,20 / mês enquanto esteve no ar" },
   ],
   sections: [
     {
@@ -46,7 +46,7 @@ export const shortenerPt: DocBody = {
         },
         {
           kind: "p",
-          text: "O CloudFront é a única porta de entrada pública. O comportamento padrão serve o front estático do S3 com a política gerenciada `CachingOptimized`. Um comportamento ordenado para `p-*` encaminha para a HTTP API com origin path `/shortener/v1/public-api/url`, então `<domain>/p-a1B2c` cai no handler de redirect sem um segundo domínio.",
+          text: "O CloudFront é a única porta de entrada pública. O comportamento padrão serve o front estático do S3 com a política gerenciada `CachingOptimized`. Um comportamento ordenado para `p-*` encaminha para a HTTP API com origin path `/shortener/v1/public-api/url`, então um link curto como `/p-a1B2c` cai no handler de redirect sem um segundo domínio.",
         },
         {
           kind: "p",
@@ -281,7 +281,7 @@ jobs:
         },
         {
           kind: "p",
-          text: "Com os free tiers permanentes (1 milhão de requisições de Lambda, 25 GB de armazenamento no DynamoDB, 10 milhões de requisições e 1 TB de saída no CloudFront), a conta real é a linha do API Gateway depois que o free tier de 12 meses acaba: cerca de **US$ 0,20 por mês**. O certificado ACM é grátis; a zona do Route 53 é compartilhada com o resto do zenhalab.com.",
+          text: "Com os free tiers permanentes (1 milhão de requisições de Lambda, 25 GB de armazenamento no DynamoDB, 10 milhões de requisições e 1 TB de saída no CloudFront), a conta real é a linha do API Gateway depois que o free tier de 12 meses acaba: cerca de **US$ 0,20 por mês** enquanto esteve no ar. O certificado ACM é grátis; a zona do Route 53 é compartilhada com o resto do zenhalab.com.",
         },
         {
           kind: "callout",

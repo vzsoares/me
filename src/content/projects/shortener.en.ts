@@ -7,7 +7,7 @@ export const shortenerEn: DocBody = {
     { label: "Year", value: "2024 → 2025" },
     { label: "Role", value: "Design, code, infra" },
     { label: "Status", value: "Retired, v1.4.1" },
-    { label: "Est. run cost", value: "~$0.20 / month" },
+    { label: "Run cost", value: "~$0.20 / month while live" },
   ],
   sections: [
     {
@@ -46,7 +46,7 @@ export const shortenerEn: DocBody = {
         },
         {
           kind: "p",
-          text: "CloudFront is the only public entry point. Its default behavior serves the static front from S3 with the managed `CachingOptimized` policy. An ordered behavior for `p-*` forwards to the HTTP API with an origin path of `/shortener/v1/public-api/url`, so `<domain>/p-a1B2c` lands on the redirect handler without a second domain.",
+          text: "CloudFront is the only public entry point. Its default behavior serves the static front from S3 with the managed `CachingOptimized` policy. An ordered behavior for `p-*` forwards to the HTTP API with an origin path of `/shortener/v1/public-api/url`, so a short link like `/p-a1B2c` lands on the redirect handler without a second domain.",
         },
         {
           kind: "p",
@@ -281,7 +281,7 @@ jobs:
         },
         {
           kind: "p",
-          text: "With the always-free tiers (1M Lambda requests, 25 GB of DynamoDB storage, 10M CloudFront requests and 1 TB out), the real bill is the API Gateway line once its 12-month free tier ends: about **$0.20 a month**. The ACM certificate is free; the Route 53 zone is shared with the rest of zenhalab.com.",
+          text: "With the always-free tiers (1M Lambda requests, 25 GB of DynamoDB storage, 10M CloudFront requests and 1 TB out), the real bill is the API Gateway line once its 12-month free tier ends: about **$0.20 a month** while it ran. The ACM certificate is free; the Route 53 zone is shared with the rest of zenhalab.com.",
         },
         {
           kind: "callout",

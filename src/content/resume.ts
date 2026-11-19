@@ -30,8 +30,8 @@ export const resume = {
         pt: "me.zenhalab.com/pt/projects/shortener",
       },
       line: {
-        en: "URL shortener on the AWS free tier: Go on Lambda, DynamoDB with TTL, CloudFront with two origins, Terraform and GitHub Actions. ~$0.20/month.",
-        pt: "Encurtador de URLs no free tier da AWS: Go na Lambda, DynamoDB com TTL, CloudFront com duas origens, Terraform e GitHub Actions. ~US$ 0,20/mês.",
+        en: "URL shortener on the AWS free tier: Go on Lambda, DynamoDB with TTL, CloudFront with two origins, Terraform and GitHub Actions. Ran for about $0.20/month.",
+        pt: "Encurtador de URLs no free tier da AWS: Go na Lambda, DynamoDB com TTL, CloudFront com duas origens, Terraform e GitHub Actions. Custou cerca de US$ 0,20/mês.",
       },
     },
     {
