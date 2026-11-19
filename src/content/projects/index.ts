@@ -8,7 +8,6 @@ export const projects: Project[] = [
     name: "Shortener",
     year: "2024",
     repo: "https://github.com/vzsoares/shortener",
-    live: "https://s.zenhalab.com",
     stack: ["Go", "Lambda", "DynamoDB", "CloudFront", "Terraform", "GitHub Actions"],
     cover: { glyph: "/p-", seed: 7, hue: "accent" },
     summary: {

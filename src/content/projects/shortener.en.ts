@@ -2,11 +2,11 @@ import type { DocBody } from "../types";
 
 export const shortenerEn: DocBody = {
   title: "Shortener",
-  lead: "A URL shortener built to fit the AWS free tier: two Go Lambdas behind API Gateway, a DynamoDB table that expires its own rows, and a static front on S3 and CloudFront, all provisioned with Terraform and deployed by GitHub Actions. Live at s.zenhalab.com.",
+  lead: "A URL shortener built to fit the AWS free tier: two Go Lambdas behind API Gateway, a DynamoDB table that expires its own rows, and a static front on S3 and CloudFront, all provisioned with Terraform and deployed by GitHub Actions.",
   facts: [
     { label: "Year", value: "2024 → 2025" },
     { label: "Role", value: "Design, code, infra" },
-    { label: "Status", value: "Live, v1.4.1" },
+    { label: "Status", value: "Retired, v1.4.1" },
     { label: "Est. run cost", value: "~$0.20 / month" },
   ],
   sections: [
@@ -46,7 +46,7 @@ export const shortenerEn: DocBody = {
         },
         {
           kind: "p",
-          text: "CloudFront is the only public entry point. Its default behavior serves the static front from S3 with the managed `CachingOptimized` policy. An ordered behavior for `p-*` forwards to the HTTP API with an origin path of `/shortener/v1/public-api/url`, so `s.zenhalab.com/p-a1B2c` lands on the redirect handler without a second domain.",
+          text: "CloudFront is the only public entry point. Its default behavior serves the static front from S3 with the managed `CachingOptimized` policy. An ordered behavior for `p-*` forwards to the HTTP API with an origin path of `/shortener/v1/public-api/url`, so `<domain>/p-a1B2c` lands on the redirect handler without a second domain.",
         },
         {
           kind: "p",

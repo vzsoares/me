@@ -2,11 +2,11 @@ import type { DocBody } from "../types";
 
 export const shortenerPt: DocBody = {
   title: "Shortener",
-  lead: "Um encurtador de URLs feito para caber no free tier da AWS: duas Lambdas em Go atrás do API Gateway, uma tabela DynamoDB que expira as próprias linhas e um front estático no S3 com CloudFront, tudo provisionado com Terraform e publicado pelo GitHub Actions. No ar em s.zenhalab.com.",
+  lead: "Um encurtador de URLs feito para caber no free tier da AWS: duas Lambdas em Go atrás do API Gateway, uma tabela DynamoDB que expira as próprias linhas e um front estático no S3 com CloudFront, tudo provisionado com Terraform e publicado pelo GitHub Actions.",
   facts: [
     { label: "Ano", value: "2024 → 2025" },
     { label: "Papel", value: "Design, código, infra" },
-    { label: "Status", value: "No ar, v1.4.1" },
+    { label: "Status", value: "Desativado, v1.4.1" },
     { label: "Custo estimado", value: "~US$ 0,20 / mês" },
   ],
   sections: [
@@ -46,7 +46,7 @@ export const shortenerPt: DocBody = {
         },
         {
           kind: "p",
-          text: "O CloudFront é a única porta de entrada pública. O comportamento padrão serve o front estático do S3 com a política gerenciada `CachingOptimized`. Um comportamento ordenado para `p-*` encaminha para a HTTP API com origin path `/shortener/v1/public-api/url`, então `s.zenhalab.com/p-a1B2c` cai no handler de redirect sem um segundo domínio.",
+          text: "O CloudFront é a única porta de entrada pública. O comportamento padrão serve o front estático do S3 com a política gerenciada `CachingOptimized`. Um comportamento ordenado para `p-*` encaminha para a HTTP API com origin path `/shortener/v1/public-api/url`, então `<domain>/p-a1B2c` cai no handler de redirect sem um segundo domínio.",
         },
         {
           kind: "p",
