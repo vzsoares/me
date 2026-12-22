@@ -1,10 +1,10 @@
 import { writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
 
 export async function runBiome(args: string[]): Promise<void> {
-  const proc = Bun.spawn(["bunx", "biome", ...args], {
+  const proc = Bun.spawn([join(root, "node_modules/.bin/biome"), ...args], {
     cwd: root,
     stdout: "inherit",
     stderr: "inherit",
