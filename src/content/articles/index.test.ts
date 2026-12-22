@@ -52,9 +52,10 @@ describe("tags", () => {
     expect(articlesWithTag("secret", fixture)).toEqual([]);
   });
 
-  test("real articles have a slug for every tag", () => {
+  test("real article dates are YYYY-MM-DD and tags slugify", () => {
     for (const locale of ["en", "pt"] as const) {
       for (const article of sortedPublished(articles)) {
+        expect(article.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(article.title[locale].length).toBeGreaterThan(0);
         for (const tag of article.tags) expect(tagSlug(tag)).not.toBe("");
       }
