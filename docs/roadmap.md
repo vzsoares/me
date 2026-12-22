@@ -22,5 +22,4 @@ manual: follow the launch checklist in `infra/README.md`. Next:
   production.
 - Flagship reference repo and its project page (architecture, per-module resources, cost
   analysis).
-- Talks section with the recorded videos.
-- Project and article index pages once there are more than a handful.
+- Project index page once there are more than a handful.

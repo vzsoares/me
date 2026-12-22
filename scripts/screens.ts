@@ -1,8 +1,9 @@
-// Visual pass over every page: 1280px and 390px, EN and PT, reduced motion on and off.
+// Visual pass over every page in the sitemap, plus a check that each feed answers: 1280px and 390px, EN and PT, reduced motion on and off.
 // Serve the export first (`bun run build && bun run start`), then `bun run screens`.
 import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "playwright";
+import { feedPath, sitePaths } from "../src/lib/site-paths";
 
 declare global {
   interface Window {
@@ -12,7 +13,7 @@ declare global {
 
 const base = process.env.BASE_URL ?? "http://localhost:4173";
 const outDir = resolve(import.meta.dir, "../docs/screens");
-const pages = ["", "about", "projects/shortener", "articles/cutting-an-aws-bill-by-80-percent"];
+const pages = sitePaths();
 const locales = ["en", "pt"];
 const widths = [1280, 390];
 const motions = ["reduce", "no-preference"] as const;
@@ -31,6 +32,13 @@ async function scrollThrough(page: Page) {
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
 const problems: string[] = [];
+
+for (const locale of locales) {
+  const response = await fetch(`${base}/${locale}/${feedPath}`);
+  const body = await response.text();
+  if (!response.ok || !body.includes("<rss"))
+    problems.push(`${locale}/${feedPath}: not an RSS feed`);
+}
 
 for (const motion of motions) {
   for (const width of widths) {
@@ -63,7 +71,7 @@ for (const motion of motions) {
         const url = `${base}/${locale}/${path ? `${path}/` : ""}`;
         await page.goto(url, { waitUntil: "networkidle" });
         await page.waitForTimeout(motion === "reduce" ? 300 : 3200);
-        const name = `${locale}-${path.split("/")[0] || "home"}-${width}-${motion === "reduce" ? "reduced" : "motion"}`;
+        const name = `${locale}-${path.replaceAll("/", "-") || "home"}-${width}-${motion === "reduce" ? "reduced" : "motion"}`;
         await page.screenshot({ path: join(outDir, `${name}-fold.png`) });
         if (motion === "no-preference") await scrollThrough(page);
         await page.screenshot({ path: join(outDir, `${name}.png`), fullPage: true });

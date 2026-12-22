@@ -20,7 +20,7 @@ export function LangSwitch({ locale, label }: { locale: Locale; label: string })
             lang={code}
             aria-current={current ? "true" : undefined}
             className={`px-1.5 py-0.5 transition-colors ${
-              current ? "bg-fg text-ink" : "text-fg-muted hover:text-fg"
+              current ? "bg-fg text-ink max-sm:hidden" : "text-fg-muted hover:text-fg"
             }`}
           >
             {code.toUpperCase()}

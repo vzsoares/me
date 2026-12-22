@@ -1,19 +1,12 @@
 import type { MetadataRoute } from "next";
-import { articles } from "@/content/articles";
-import { documentedProjects } from "@/content/projects";
 import { htmlLang, locales } from "@/i18n/config";
 import { pageUrl } from "@/lib/seo";
+import { feedPath, sitePaths } from "@/lib/site-paths";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    "",
-    "about",
-    ...documentedProjects.map((project) => `projects/${project.slug}`),
-    ...articles.filter((article) => !article.draft).map((article) => `articles/${article.slug}`),
-  ];
-  return paths.flatMap((path) =>
+  const pages = sitePaths().flatMap((path) =>
     locales.map((locale) => ({
       url: pageUrl(locale, path),
       alternates: {
@@ -21,4 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+  const feeds = locales.map((locale) => ({ url: pageUrl(locale, feedPath).replace(/\/$/, "") }));
+  return [...pages, ...feeds];
 }

@@ -9,7 +9,9 @@ export function Footer({ locale }: { locale: Locale }) {
   const pages = [
     { href: `/${locale}/`, label: common.nav.home },
     { href: `/${locale}/#work`, label: common.nav.work },
-    { href: `/${locale}/#articles`, label: common.nav.articles },
+    { href: `/${locale}/articles/`, label: common.nav.articles },
+    { href: `/${locale}/talks/`, label: common.nav.talks },
+    { href: `/${locale}/repos/`, label: common.nav.repos },
     { href: `/${locale}/about/`, label: common.nav.about },
   ];
 
