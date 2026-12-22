@@ -48,6 +48,18 @@ export function Footer({ locale }: { locale: Locale }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={site.resume[locale]}
+                target="_blank"
+                rel="noopener"
+                type="application/pdf"
+                data-cursor={common.resume.open}
+                className="link-wipe inline-block bg-origin-content py-1.5"
+              >
+                {common.resume.label} ↗
+              </a>
+            </li>
           </ul>
         </div>
         <div className="col-span-2 lg:col-span-3">
