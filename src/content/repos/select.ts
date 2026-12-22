@@ -52,10 +52,11 @@ function parseRow(value: unknown): GhRow {
   };
 }
 
-export function parseGhList(json: string): GhRow[] {
+/** Parses only rows named in `names`, so an unrelated odd repo (e.g. empty, no pushedAt) cannot abort a refresh. */
+export function parseGhList(json: string, names: readonly string[]): GhRow[] {
   const data: unknown = JSON.parse(json);
   if (!Array.isArray(data)) throw new Error("gh repo list did not return an array");
-  return data.map(parseRow);
+  return data.filter((v) => isRecord(v) && names.includes(String(v.name))).map(parseRow);
 }
 
 /** Picked repos in picks order. Forks and archived repos are dropped; a private pick outside `allowed` throws. */
@@ -105,7 +106,7 @@ export async function fetchSnapshot(
     "--json",
     "name,description,primaryLanguage,stargazerCount,pushedAt,repositoryTopics,url,isPrivate,isFork,isArchived",
   ]);
-  return buildSnapshot(parseGhList(json), picks, allowed);
+  return buildSnapshot(parseGhList(json, picks), picks, allowed);
 }
 
 /** Runtime filter over the committed snapshot: only picked rows, private ones only when allowed. Picks order. */

@@ -18,7 +18,10 @@ const { repos, missing } = await fetchSnapshot(
   privatePicks,
 );
 
+if (missing.length > 0) {
+  console.error(`repos: refusing to write; missing, fork or archived: ${missing.join(", ")}`);
+  process.exit(1);
+}
+
 await writeFile(out, `${JSON.stringify(repos, null, 2)}\n`);
 console.log(`repos: wrote ${repos.length} to snapshot.json`);
-if (missing.length > 0)
-  console.warn(`repos: skipped (missing, fork or archived): ${missing.join(", ")}`);

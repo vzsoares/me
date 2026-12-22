@@ -9,6 +9,7 @@ import {
   type SnapshotRow,
   selectRepos,
 } from "./select";
+import snapshot from "./snapshot.json";
 
 function gh(name: string, over: Partial<GhRow> = {}): GhRow {
   return {
@@ -116,8 +117,13 @@ describe("fetchSnapshot", () => {
   });
 
   test("rejects malformed gh output", () => {
-    expect(() => parseGhList("{}")).toThrow();
-    expect(() => parseGhList('[{"name":"a"}]')).toThrow();
+    expect(() => parseGhList("{}", ["a"])).toThrow();
+    expect(() => parseGhList('[{"name":"a"}]', ["a"])).toThrow();
+  });
+
+  test("ignores unpicked rows that would not parse", () => {
+    const json = JSON.stringify([{ name: "empty", pushedAt: null }]);
+    expect(parseGhList(json, ["a"])).toEqual([]);
   });
 });
 
@@ -125,6 +131,14 @@ describe("committed content", () => {
   test("picks are unique and the allowlist has no private entries", () => {
     expect(new Set(picks).size).toBe(picks.length);
     expect(privatePicks).toEqual([]);
+  });
+
+  test("the raw snapshot holds only picked rows and no private row outside the allowlist", () => {
+    const rows: readonly SnapshotRow[] = snapshot;
+    for (const row of rows) {
+      expect(picks).toContain(row.name);
+      if (row.isPrivate) expect(privatePicks).toContain(row.name);
+    }
   });
 
   test("the site list only holds picked repos", () => {
