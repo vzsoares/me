@@ -19,6 +19,6 @@ test("written JSON passes biome format", async () => {
   }
 });
 
-test("a formatter failure rejects", async () => {
-  await expect(writeFormattedJson(join(root, "no-such-dir/x.json"), [])).rejects.toThrow();
+test("a biome failure rejects", async () => {
+  await expect(runBiome(["format", "scripts/no-such-file.json"])).rejects.toThrow();
 });
