@@ -36,8 +36,13 @@ export function Cursor() {
         labelFor(event.target instanceof Element ? event.target : null);
       };
       // Scrolling moves the page under a still pointer without a pointermove.
+      let frame = 0;
       const scroll = () => {
-        if (last) labelFor(document.elementFromPoint(last.x, last.y));
+        if (frame || !last) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (last) labelFor(document.elementFromPoint(last.x, last.y));
+        });
       };
       const leave = () => {
         setLabel("");
@@ -50,6 +55,7 @@ export function Cursor() {
       cleanup = () => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("scroll", scroll);
+        cancelAnimationFrame(frame);
         document.removeEventListener("pointerleave", leave);
         document.documentElement.classList.remove("custom-cursor-on");
         setActive(false);

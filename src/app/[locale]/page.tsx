@@ -45,7 +45,7 @@ export default async function Home({ params }: Props) {
   const doc = t(locale, "doc");
   const published = sortedPublished();
   const latestTalks = sortTalks(talks).slice(0, 3);
-  const index = [
+  const sections = [
     { key: "work", href: "#work", count: projects.length, ...home.index.work },
     {
       key: "articles",
@@ -141,7 +141,7 @@ export default async function Home({ params }: Props) {
 
       <nav id="index" aria-label={home.index.label} className="pt-8 pb-28 lg:pt-12 lg:pb-40">
         <ul className="page-grid">
-          {index.map((entry) => (
+          {sections.map((entry) => (
             <li key={entry.key} className="col-span-4 lg:col-span-3" data-reveal>
               <Link
                 href={entry.href}

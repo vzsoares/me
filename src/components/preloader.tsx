@@ -26,6 +26,8 @@ export function Preloader({ cmd, line1, line2, done }: Props) {
       }
       // The CSS fallback already hid it (slow hydration); clearing `animation` would replay it.
       if (getComputedStyle(el).visibility === "hidden") {
+        // The hero is already on screen; PageMotion must not hide and replay it.
+        document.documentElement.classList.add("preloader-timed-out");
         gsap.set(el, { display: "none" });
         finish();
         return;

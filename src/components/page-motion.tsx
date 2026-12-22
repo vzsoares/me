@@ -34,6 +34,8 @@ export function PageMotion({ children }: { children: ReactNode }) {
         const q = gsap.utils.selector(el);
 
         if (!isFirst) {
+          // From here on the GSAP intro plays behind the wipe instead of the first-load CSS one.
+          html.classList.add("navigated");
           gsap.fromTo(
             "[data-wipe]",
             { scaleY: 1, transformOrigin: "top" },
@@ -42,7 +44,10 @@ export function PageMotion({ children }: { children: ReactNode }) {
         }
 
         const intro = () => {
-          if (html.classList.contains("no-preloader")) return;
+          const shown = ["no-preloader", "preloader-timed-out"].some((c) =>
+            html.classList.contains(c),
+          );
+          if (isFirst && shown) return;
           for (const node of q("[data-hero]")) {
             gsap.set(node, { opacity: 1 });
             if (node.hasAttribute("data-hero-split")) {

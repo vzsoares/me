@@ -121,7 +121,7 @@
 .motion-ok:not(.motion-ready) [data-split] {
   animation: reveal-fallback 0.4s 3.5s forwards;
 }
-.motion-ok.no-preloader [data-hero] {
+.motion-ok.no-preloader:not(.navigated) [data-hero] {
   animation: hero-in 0.5s var(--ease-out-expo) both;
 }
 @keyframes hero-in {
