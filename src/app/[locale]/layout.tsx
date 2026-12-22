@@ -43,8 +43,9 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint: decides whether motion and the preloader are allowed, so the
-// server-rendered page never flashes states the user opted out of.
-const bootScript = `(function(){var d=document.documentElement;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("motion-ok");var s=false;try{s=sessionStorage.getItem("${BOOT_KEY}")==="1"}catch(e){}if(r||s)d.classList.add("no-preloader")})();`;
+// server-rendered page never flashes states the user opted out of. The preloader plays only on
+// wide screens without Save-Data, where it costs least.
+const bootScript = `(function(){var d=document.documentElement;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("motion-ok");var s=false;try{s=sessionStorage.getItem("${BOOT_KEY}")==="1"}catch(e){}var c=navigator.connection;var n=!window.matchMedia("(min-width: 64rem)").matches||!!(c&&c.saveData);if(r||s||n)d.classList.add("no-preloader")})();`;
 
 export default async function LocaleLayout({
   children,
@@ -66,6 +67,9 @@ export default async function LocaleLayout({
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static boot script, no user input */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <noscript>
+          <style>{".preloader{display:none}"}</style>
+        </noscript>
       </head>
       <body className="bg-ink text-fg">
         <a
@@ -75,9 +79,9 @@ export default async function LocaleLayout({
           {common.skip}
         </a>
         <Preloader {...common.preloader} />
+        <HudBar locale={locale} />
         <main id="main">{children}</main>
         <Footer locale={locale} />
-        <HudBar locale={locale} />
         <Cursor />
       </body>
     </html>

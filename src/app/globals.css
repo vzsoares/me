@@ -19,12 +19,12 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-pixel: var(--font-geist-pixel-square), var(--font-geist-mono), monospace;
 
-  --text-label: 0.6875rem;
+  --text-label: 0.75rem;
   --text-label--line-height: 1.35;
   --text-display: clamp(3.5rem, 22vw, 10.5rem);
   --text-display--line-height: 0.88;
   --text-section: clamp(2.5rem, 6.4vw, 5.5rem);
-  --text-section--line-height: 0.95;
+  --text-section--line-height: 1.12;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -49,8 +49,13 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+
+  /* Orange on paper is under 3:1. */
+  footer :focus-visible {
+    outline-color: var(--color-paper-ink);
   }
 
   [id] {
@@ -106,16 +111,23 @@
 
 /* Motion gating. `motion-ok` is set before paint only when the user allows motion; JS adds
    `motion-ready` once GSAP owns these elements. Until then, a delayed animation reveals them so
-   content never stays hidden if scripts fail. */
-.motion-ok [data-hero],
+   content never stays hidden if scripts fail. Hero text is never hidden: without the preloader it
+   enters with a transform-only CSS animation, so it paints before any script runs. */
 .motion-ok [data-reveal],
 .motion-ok [data-split] {
   opacity: 0;
 }
-.motion-ok:not(.motion-ready) [data-hero],
 .motion-ok:not(.motion-ready) [data-reveal],
 .motion-ok:not(.motion-ready) [data-split] {
   animation: reveal-fallback 0.4s 3.5s forwards;
+}
+.motion-ok.no-preloader [data-hero] {
+  animation: hero-in 0.5s var(--ease-out-expo) both;
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(16px);
+  }
 }
 @keyframes reveal-fallback {
   to {
@@ -155,14 +167,14 @@
   border-color: var(--color-line-strong);
 }
 .frame::before {
-  top: 0;
-  left: 0;
+  top: var(--frame-inset, 0px);
+  left: var(--frame-inset, 0px);
   border-top: 1px solid;
   border-left: 1px solid;
 }
 .frame::after {
-  right: 0;
-  bottom: 0;
+  right: var(--frame-inset, 0px);
+  bottom: var(--frame-inset, 0px);
   border-right: 1px solid;
   border-bottom: 1px solid;
 }

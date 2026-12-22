@@ -9,7 +9,7 @@ export function LangSwitch({ locale, label }: { locale: Locale; label: string })
   const pathname = usePathname();
 
   return (
-    <nav aria-label={label} className="label flex gap-1">
+    <nav aria-label={label} className="label flex gap-1 max-sm:text-[0.6875rem]">
       {locales.map((code) => {
         const current = code === locale;
         return (

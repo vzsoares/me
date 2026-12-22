@@ -23,22 +23,33 @@ export function Cursor() {
       document.documentElement.classList.add("custom-cursor-on");
       const x = gsap.quickSetter(node, "x", "px");
       const y = gsap.quickSetter(node, "y", "px");
+      let last: { x: number; y: number } | null = null;
+      const labelFor = (element: Element | null) => {
+        const target = element?.closest("[data-cursor], a, button") ?? null;
+        setLabel(target?.getAttribute("data-cursor") ?? (target ? "+" : ""));
+      };
       const move = (event: PointerEvent) => {
         x(event.clientX);
         y(event.clientY);
+        last = { x: event.clientX, y: event.clientY };
         setMoved(true);
-        const target =
-          event.target instanceof Element ? event.target.closest("[data-cursor], a, button") : null;
-        setLabel(target?.getAttribute("data-cursor") ?? (target ? "+" : ""));
+        labelFor(event.target instanceof Element ? event.target : null);
+      };
+      // Scrolling moves the page under a still pointer without a pointermove.
+      const scroll = () => {
+        if (last) labelFor(document.elementFromPoint(last.x, last.y));
       };
       const leave = () => {
         setLabel("");
         setMoved(false);
+        last = null;
       };
       window.addEventListener("pointermove", move, { passive: true });
+      window.addEventListener("scroll", scroll, { passive: true });
       document.addEventListener("pointerleave", leave);
       cleanup = () => {
         window.removeEventListener("pointermove", move);
+        window.removeEventListener("scroll", scroll);
         document.removeEventListener("pointerleave", leave);
         document.documentElement.classList.remove("custom-cursor-on");
         setActive(false);

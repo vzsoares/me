@@ -1,9 +1,9 @@
+import { useId } from "react";
 import type { CoverSpec } from "@/content/types";
+import { CELL, COLS, GLYPH, litCells, ROWS } from "@/lib/cover-cells";
 import { color } from "@/lib/tokens";
 
-const COLS = 24;
-const ROWS = 15;
-const CELL = 10;
+const IDLE_OPACITY = 0.11;
 
 const hues: Record<CoverSpec["hue"], string> = {
   accent: color.accent,
@@ -11,34 +11,15 @@ const hues: Record<CoverSpec["hue"], string> = {
   steel: color.steel,
 };
 
-function random(seed: number) {
-  let state = seed * 9301 + 49297;
-  return () => {
-    state = (state * 9301 + 49297) % 233280;
-    return state / 233280;
-  };
-}
-
 type Props = { spec: CoverSpec; label: string; scrub?: boolean };
 
 /**
- * Deterministic "rack" of cells: a dense band reads like provisioned capacity, the rest like idle
- * slots. Same seed, same picture, on the server and in every build. `scrub` ties the lit cells to
- * scroll position instead of a one-off reveal.
+ * A "rack" of cells: idle slots are one pattern-filled rect, lit cells are drawn one by one.
+ * `scrub` ties the lit cells to scroll position instead of a one-off reveal.
  */
 export function Cover({ spec, label, scrub = false }: Props) {
-  const rand = random(spec.seed);
+  const pattern = useId();
   const tint = hues[spec.hue];
-  const band = Math.floor(rand() * 6) + 4;
-  const cells: { x: number; y: number; o: number; lit: boolean }[] = [];
-  for (let y = 0; y < ROWS; y++) {
-    for (let x = 0; x < COLS; x++) {
-      const r = rand();
-      const inBand = y >= band && y < band + 4;
-      const lit = inBand ? r > 0.25 : r > 0.93;
-      cells.push({ x, y, o: lit ? 0.35 + rand() * 0.65 : 0.08 + r * 0.06, lit });
-    }
-  }
 
   return (
     <svg
@@ -48,24 +29,29 @@ export function Cover({ spec, label, scrub = false }: Props) {
       data-cells={scrub ? "scrub" : ""}
       className="block aspect-[8/5] w-full bg-ink-raised"
     >
-      {cells.map((cell) => (
+      <defs>
+        <pattern id={pattern} width={CELL} height={CELL} patternUnits="userSpaceOnUse">
+          <rect x={1} y={1} width={CELL - 2} height={CELL - 2} fill={color.fg} />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${pattern})`} opacity={IDLE_OPACITY} />
+      {litCells(spec.seed, spec.glyph).map((cell) => (
         <rect
           key={`${cell.x}-${cell.y}`}
-          data-cell
-          data-lit={cell.lit ? "" : undefined}
+          data-lit
           x={cell.x * CELL + 1}
           y={cell.y * CELL + 1}
           width={CELL - 2}
           height={CELL - 2}
-          fill={cell.lit ? tint : color.fg}
+          fill={tint}
           opacity={cell.o}
         />
       ))}
       <text
-        x={CELL * 1.2}
-        y={ROWS * CELL - CELL * 1.4}
+        x={GLYPH.x}
+        y={GLYPH.baseline}
         fill={color.fg}
-        fontSize={CELL * 3.2}
+        fontSize={GLYPH.size}
         className="font-pixel"
       >
         {spec.glyph}

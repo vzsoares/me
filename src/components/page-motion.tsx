@@ -7,7 +7,7 @@ let firstMount = true;
 
 /**
  * Owns every entrance animation on a page. Markup opts in with data attributes:
- * `data-hero` (intro, after the preloader), `data-split` (masked line reveal),
+ * `data-hero` (intro; a CSS animation when the preloader is off, GSAP after it), `data-split` (masked line reveal),
  * `data-reveal` (fade up), `data-scramble` (mono text decode), `data-cells` (cover grid; "scrub"
  * ties it to scroll), `data-parallax` (scroll-linked drift, value = speed) and `data-progress`.
  */
@@ -42,6 +42,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
         }
 
         const intro = () => {
+          if (html.classList.contains("no-preloader")) return;
           for (const node of q("[data-hero]")) {
             gsap.set(node, { opacity: 1 });
             if (node.hasAttribute("data-hero-split")) {
@@ -142,6 +143,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
           const bar = node.querySelector("[data-progress-bar]");
           const count = node.querySelector("[data-progress-count]");
           const section = node.closest("section") ?? node;
+          if (count) count.textContent = "000%";
           gsap.fromTo(
             bar,
             { scaleX: 0 },
@@ -163,7 +165,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
         }
 
         for (const node of q('[data-cells]:not([data-cells="scrub"])')) {
-          const cells = node.querySelectorAll("[data-cell]");
+          const cells = node.querySelectorAll("[data-lit]");
           gsap.from(cells, {
             opacity: 0,
             duration: 0.01,
@@ -172,7 +174,10 @@ export function PageMotion({ children }: { children: ReactNode }) {
           });
         }
 
-        return () => cancelBoot();
+        return () => {
+          cancelBoot();
+          for (const count of q("[data-progress-count]")) count.textContent = "100%";
+        };
       });
 
       return () => mm.revert();

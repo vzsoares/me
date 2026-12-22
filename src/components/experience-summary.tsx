@@ -2,7 +2,7 @@ import { experience } from "@/content/experience";
 import { formatMonth, presentLabel } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 
-export function ExperienceSummary({ locale, current }: { locale: Locale; current: string }) {
+export function ExperienceSummary({ locale }: { locale: Locale }) {
   const rows = experience.flatMap((company) =>
     company.roles.map((role) => ({ company: company.name, role })),
   );
@@ -23,11 +23,6 @@ export function ExperienceSummary({ locale, current }: { locale: Locale; current
             />
             <p className="text-lg tracking-tight lg:text-2xl">
               {role.title[locale]} <span className="text-fg-subtle">· {company}</span>
-              {isCurrent ? (
-                <span className="label ml-3 inline-block translate-y-[-0.15em] border border-accent px-1.5 py-0.5 text-accent">
-                  {current}
-                </span>
-              ) : null}
             </p>
             <p className="label col-start-2 text-fg-muted tabular-nums lg:col-start-3">
               {formatMonth(role.start, locale)} —{" "}

@@ -30,7 +30,7 @@ export function HudBar({ locale }: { locale: Locale }) {
   const home = `/${locale}/`;
 
   return (
-    <header className="fixed inset-x-0 bottom-0 z-50 border-line border-t bg-ink/85 backdrop-blur-md">
+    <header className="fixed inset-x-0 bottom-0 z-50 border-line border-t bg-ink/95 backdrop-blur-md">
       <div className="flex h-12 items-center gap-3 px-4 sm:gap-4 lg:grid lg:grid-cols-12 lg:gap-x-5 lg:px-5">
         <Link
           href={home}
@@ -43,7 +43,7 @@ export function HudBar({ locale }: { locale: Locale }) {
         </Link>
         <nav
           aria-label={common.nav.label}
-          className="label flex min-w-0 flex-1 gap-3 text-fg-muted max-[339px]:gap-2 lg:col-span-5 lg:gap-4"
+          className="label flex min-w-0 flex-1 gap-3 text-fg-muted max-sm:text-[0.6875rem] max-[339px]:gap-2 lg:col-span-5 lg:gap-4"
         >
           <BarLink href={`${home}#work`}>{common.nav.work}</BarLink>
           <BarLink href={`${home}articles/`}>{common.nav.articles}</BarLink>

@@ -40,10 +40,10 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <div className="col-span-2 lg:col-span-3">
           <p className="label mb-3 text-paper-muted">[ {common.footer.pages} ]</p>
-          <ul className="label space-y-1">
+          <ul className="label">
             {pages.map((page) => (
               <li key={page.href}>
-                <Link href={page.href} className="link-wipe">
+                <Link href={page.href} className="link-wipe inline-block bg-origin-content py-1.5">
                   {page.label}
                 </Link>
               </li>
@@ -52,10 +52,15 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
         <div className="col-span-2 lg:col-span-3">
           <p className="label mb-3 text-paper-muted">[ {common.footer.socials} ]</p>
-          <ul className="label space-y-1">
+          <ul className="label">
             {socials.map((social) => (
               <li key={social.href}>
-                <a href={social.href} rel="me noopener" target="_blank" className="link-wipe">
+                <a
+                  href={social.href}
+                  rel="me noopener"
+                  target="_blank"
+                  className="link-wipe inline-block bg-origin-content py-1.5"
+                >
                   {social.label} ↗
                 </a>
               </li>

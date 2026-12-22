@@ -32,7 +32,7 @@
   },
   "preloader": {
     "cmd": "terraform apply -auto-approve",
-    "line1": "planejando 4 páginas, 2 idiomas",
+    "line1": "planejando projetos, artigos, palestras, repos",
     "line2": "provisionando me.zenhalab.com",
     "done": "Apply complete."
   },

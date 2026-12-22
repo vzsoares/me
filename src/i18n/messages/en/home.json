@@ -6,13 +6,43 @@
   "hero": {
     "role": "Full-stack developer",
     "location": "Belo Horizonte, Brazil",
-    "bio": "Full-stack developer at Approva, where I write the Terraform for our AWS account and build the serverless, event-driven backends that run on it. My day-to-day is TypeScript, Fastify, Lambda, ECS and CloudWatch. Here you'll find my projects with their architecture and costs, what I write, and my resume.",
+    "lead": "Full-stack developer. I build serverless backends on AWS and led the work that cut our bill by 80%.",
+    "bio": "At Approva I write the Terraform for our AWS account and build the event-driven backends that run on it, with TypeScript, Fastify, Lambda, ECS and CloudWatch.",
+    "work": "See the work",
     "scroll": "Scroll",
     "stats": [
-      { "value": "~80%", "label": "AWS bill cut, $5k → $1k a month" },
-      { "value": "4+ yrs", "label": "shipping software in production" },
-      { "value": "2×", "label": "AWS certified" }
+      {
+        "value": "~80%",
+        "label": "AWS bill cut, $5k → $1k a month"
+      },
+      {
+        "value": "4+ yrs",
+        "label": "Shipping software in production"
+      },
+      {
+        "value": "2×",
+        "label": "AWS certified"
+      }
     ]
+  },
+  "index": {
+    "label": "Sections",
+    "work": {
+      "title": "Work",
+      "line": "Architecture, decisions and what it costs to run"
+    },
+    "articles": {
+      "title": "Articles",
+      "line": "Notes on infrastructure and the AWS bill"
+    },
+    "talks": {
+      "title": "Talks",
+      "line": "Terraform, design patterns, community"
+    },
+    "repos": {
+      "title": "Repos",
+      "line": "Public code I maintain"
+    }
   },
   "tagline": "I don’t really like quotes, but since you are here, do not forget to enjoy the ride!",
   "work": {
@@ -21,17 +51,23 @@
     "read": "Read the docs",
     "repo": "Source",
     "live": "Live",
-    "progress": "provisioning"
+    "progress": "provisioning",
+    "all": "All repos"
   },
   "articles": {
     "label": "Articles",
     "tags": "Field notes / Numbers",
-    "read": "Read"
+    "read": "Read",
+    "all": "All articles"
+  },
+  "talks": {
+    "label": "Talks",
+    "tags": "Terraform / Patterns / Community",
+    "all": "All talks"
   },
   "experience": {
     "label": "Experience",
     "tags": "Cloud / Backend / Teaching",
-    "current": "Current",
     "more": "Full experience"
   }
 }

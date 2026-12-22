@@ -109,6 +109,15 @@ const SCALE = 1.28;
 const FACE_OPACITY = 0.07;
 const GHOST_OPACITY = 0.16;
 const ASSEMBLE_SECONDS = 2.2;
+// Its most readable angle (three-quarter view); the scene settles here and stops rendering.
+const REST_Y = -0.65;
+const SETTLE_FROM_Y = REST_Y - 1.4;
+// Assembly and the ease to rest end together under WCAG 2.2.2's 5 s limit for unpausable motion.
+const SETTLE_SECONDS = 3.4;
+const TURN_SECONDS = 1.8;
+const BUZZ_SECONDS = 0.34;
+const easeOut = (p: number) => 1 - (1 - p) ** 3;
+const easeInOut = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 
 const side = (points: P[], s: 1 | -1) => points.map(([x, y, z]): P => [x * s, y, z]);
 const centered = ([x, y, z]: P) => new Vector3(x - PIVOT.x, y - PIVOT.y, z - PIVOT.z);
@@ -341,37 +350,45 @@ export async function mountWolf(canvas: HTMLCanvasElement, animated: boolean): P
     holo.details.lines.visible = p > 0.85;
   };
 
-  holo.group.rotation.y = -0.65;
+  holo.group.rotation.y = animated ? SETTLE_FROM_Y : REST_Y;
   assembleTo(animated ? 0 : 1);
   resize();
 
   const timer = new Timer();
-  let assembled = false;
-  let nextGlitch = ASSEMBLE_SECONDS + 2.5;
+  // Scene clock; deltas are capped so a pause (hidden tab, off screen) does not skip ahead.
+  let t = 0;
+  let turnStart: number | null = null;
   let glitchUntil = 0;
-  let buzzQueued = false;
+  let allowed = false;
+  let looping = false;
 
-  const frame = (time: number) => {
+  const settled = () => t >= SETTLE_SECONDS;
+  const busy = () => !settled() || turnStart !== null || t < glitchUntil;
+
+  const loop = (on: boolean) => {
+    if (on === looping) return;
+    looping = on;
+    renderer.setAnimationLoop(on ? frame : null);
+    if (on) timer.reset();
+  };
+
+  function frame(time: number) {
     timer.update(time);
-    const dt = timer.getDelta();
-    const t = timer.getElapsed();
-    holo.group.rotation.y += dt * 0.32;
+    t += Math.min(timer.getDelta(), 1 / 20);
 
-    if (!assembled) {
-      const p = Math.min(t / ASSEMBLE_SECONDS, 1);
-      assembleTo(p);
-      assembled = p >= 1;
-    } else if (buzzQueued) {
-      glitchUntil = t + 0.34;
-      nextGlitch = t + 4 + Math.random() * 3;
-    } else if (t >= nextGlitch) {
-      glitchUntil = t + 0.16;
-      nextGlitch = t + 4 + Math.random() * 3;
+    if (!settled()) {
+      assembleTo(Math.min(t / ASSEMBLE_SECONDS, 1));
+      holo.group.rotation.y =
+        SETTLE_FROM_Y + (REST_Y - SETTLE_FROM_Y) * easeOut(Math.min(t / SETTLE_SECONDS, 1));
+    } else if (turnStart !== null) {
+      const p = Math.min((t - turnStart) / TURN_SECONDS, 1);
+      holo.group.rotation.y = REST_Y + Math.PI * 2 * easeInOut(p);
+      if (p >= 1) turnStart = null;
     }
-    buzzQueued = false;
+    if (settled() && turnStart === null) holo.group.rotation.y = REST_Y;
 
     // Glitch: the lines jolt sideways, an off-white copy splits off, and some segments drop out.
-    const glitching = assembled && t < glitchUntil;
+    const glitching = t < glitchUntil;
     holo.split.lines.visible = glitching;
     if (glitching) {
       holo.group.position.x = (Math.random() - 0.5) * 0.09;
@@ -380,20 +397,19 @@ export async function mountWolf(canvas: HTMLCanvasElement, animated: boolean): P
         Math.random() < 0.5
           ? Math.floor(holo.segmentCount * (0.55 + Math.random() * 0.4))
           : holo.segmentCount;
-    } else if (assembled) {
+    } else {
       holo.group.position.x = 0;
-      holo.edges.geometry.instanceCount = holo.segmentCount;
+      if (settled()) holo.edges.geometry.instanceCount = holo.segmentCount;
     }
 
     renderer.render(scene, camera);
-  };
+    if (!busy()) loop(false);
+  }
 
-  let running = false;
   const setRunning = (next: boolean) => {
-    if (!animated || next === running) return;
-    running = next;
-    renderer.setAnimationLoop(running ? frame : null);
-    if (running) timer.reset();
+    if (!animated) return;
+    allowed = next;
+    loop(allowed && busy());
   };
 
   const ray = new Raycaster();
@@ -407,7 +423,10 @@ export async function mountWolf(canvas: HTMLCanvasElement, animated: boolean): P
       return ray.intersectObjects(holo.meshes, false).length > 0;
     },
     buzz: () => {
-      if (animated && running) buzzQueued = true;
+      if (!animated || !allowed || !settled() || turnStart !== null) return;
+      glitchUntil = t + BUZZ_SECONDS;
+      turnStart = t;
+      loop(true);
     },
     dispose: () => {
       renderer.setAnimationLoop(null);

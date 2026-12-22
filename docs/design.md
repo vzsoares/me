@@ -24,12 +24,12 @@ idea we kept has a job in that story.
 
 | Idea | Our version | Why it fits |
 | --- | --- | --- |
-| Preloader | A short `terraform apply` boot log: command decodes, two `+` lines, a 000→100 counter, then the panel lifts. Once per session, about 1.8s | The site "provisions" itself. It plays on the first visit only, never under reduced motion, and a CSS fallback hides it at 4s if scripts fail |
+| Preloader | A short `terraform apply` boot log: command decodes, two `+` lines, a 000→100 counter, then the panel lifts. Once per session, 1.2s including the lift; a pointer, key or wheel input finishes it at once | The site "provisions" itself. It plays on the first visit only and only from 64rem without Save-Data; never under reduced motion. Without JS a `noscript` style hides it, and a CSS fallback hides it at 4s if scripts fail. Without it, the hero enters with a transform-only CSS animation, so its text paints before any script runs (LCP target ≤1.5s on a throttled phone) |
 | Mono labels and scramble | Geist Mono labels decode (ScrambleText) when they scroll in | Reads as telemetry, not decoration. Mono width keeps layout fixed while characters change |
 | Line reveals | SplitText masked lines on section titles and the hero name | Big type is the only "image" on most pages, so it carries the motion |
-| Pixel mosaic | Project and article covers are generated SVG "racks" of cells; lit cells mark a band of provisioned capacity and reveal in random order | No stock imagery. Same seed gives the same picture in every build, with zero layout shift |
+| Pixel mosaic | Project and article covers are generated SVG "racks" of cells; lit cells mark a band of provisioned capacity and reveal in random order. Idle cells are one rect filled with an SVG `<pattern>`; only lit cells are drawn one by one, and cells behind the glyph stay unlit | No stock imagery. Same seed gives the same picture in every build, with zero layout shift and little HTML |
 | Registration marks | `.frame` corner marks on the hero, code blocks, diagrams and cards | Borrowed from crop marks, read as region and VPC boundaries in an architecture diagram |
-| HUD bar | Fixed bottom bar: `vz` mark, Work / Articles / About, live clock for Belo Horizonte (UTC−3), EN/PT | Shows where I am and when; the language switch is always one tap away |
+| HUD bar | Fixed bottom bar, first in tab order: `vz` mark, Work / Articles / Talks / Repos (plus About and Resume from `sm`), live clock for Belo Horizonte (UTC−3), EN/PT | Shows where I am and when; the language switch is always one tap away |
 | Hover `+` and cursor | `+` on project cards; a crosshair cursor with a mono label (`Read the docs`, `Copy`, `PDF`) | Labels say what a click will do. Fine pointers only, never with reduced motion |
 | Light inversion | The footer flips to ZenhaLab warm paper with a notched ink panel | A clear "end of document", and it ties the site to the ZenhaLab brand |
 | Page transitions | A panel wipe on client navigations (not on first load) | Keeps navigation feeling continuous without Barba; App Router + one GSAP tween |
@@ -52,12 +52,21 @@ or the light/lavender palette.
   Geist Mono (`bun run diagrams`). Pages ship no mermaid runtime, and every diagram shows its
   source on demand.
 
+## Home structure
+
+The hero says what I do in readable type (a `text-2xl`/`3xl` lead above the bio); its filled
+button goes to the work, the resume in the page's language is outlined, the other language is a
+text link. Right after the hero, a section index links Work, Articles, Talks and Repos with counts
+taken from the data (a link with a count of 0 is left out). Sections follow as Work, Articles,
+Talks and Experience, each ending in an "All … →" link, and the quote closes the page as a
+sign-off before the footer. From `md` to `lg`, project cards are rows with a 16rem cover.
+
 ## Motion rules
 
 1. `prefers-reduced-motion: reduce` turns off everything: no preloader, reveals, scramble,
    wipe, cursor or scroll cue. Content renders in its final state.
 2. Hidden start states exist only when motion is allowed (`html.motion-ok`, set before paint). If
-   JS never runs, a CSS fallback reveals content at 3.5s.
+   JS never runs, a CSS fallback reveals content at 3.5s. Hero text is never hidden, only moved.
 3. Only `transform` and `opacity` animate. Measured CLS is ≤0.011 on every page (target <0.05).
 4. Every page is fully server-rendered (static export). No client-only spinners.
 5. Three.js is used once: an original edge-line hologram of a lobo-guará head (ZenhaLab's animal)
@@ -66,8 +75,10 @@ or the light/lavender palette.
    length and broad at the base) give a few bold orange creases (stub edges are pruned, and a
    depth-only pass hides the buried ones), faint back edges show through,
    off-white strokes mark the eyes, jaw, nose, throat bib, inner ears and a short nape mane, and the faces are barely tinted. There are
-   no lights, glow or particles: motion comes from the lines, which assemble bottom-up, spin slowly
-   and glitch briefly (sideways jolt plus an off-white split copy) every few seconds, or on click.
+   no lights, glow or particles: motion comes from the lines, which assemble bottom-up while the
+   head eases to rest at its three-quarter view; then rendering stops, all within 5s (WCAG 2.2.2).
+   A click on the head glitches it (sideways jolt plus an off-white split copy) and turns it once
+   back to rest. The hero scroll cue runs three times, then stays still.
    It loads after the load event, a painted frame, the preloader and an idle callback; shaders
    compile with `compileAsync`; smaller screens never download it; it stops rendering off screen
    or in a hidden tab; under reduced motion it draws one still frame and ignores clicks.

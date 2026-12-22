@@ -6,13 +6,43 @@
   "hero": {
     "role": "Desenvolvedor full-stack",
     "location": "Belo Horizonte, Brasil",
-    "bio": "Desenvolvedor full-stack na Approva, onde escrevo o Terraform da nossa conta AWS e construo os backends serverless e orientados a eventos que rodam nela. Meu dia a dia é TypeScript, Fastify, Lambda, ECS e CloudWatch. Aqui estão meus projetos com arquitetura e custos, o que escrevo e meu currículo.",
-    "scroll": "Role",
+    "lead": "Desenvolvedor full-stack. Construo backends serverless na AWS e liderei o trabalho que cortou nossa conta em 80%.",
+    "bio": "Na Approva, escrevo o Terraform da nossa conta AWS e construo os backends orientados a eventos que rodam nela, com TypeScript, Fastify, Lambda, ECS e CloudWatch.",
+    "work": "Ver projetos",
+    "scroll": "Rolar",
     "stats": [
-      { "value": "~80%", "label": "de corte na conta AWS, de US$ 5 mil para 1 mil por mês" },
-      { "value": "4+ anos", "label": "entregando software em produção" },
-      { "value": "2×", "label": "certificado AWS" }
+      {
+        "value": "~80%",
+        "label": "Corte na conta AWS, de US$ 5 mil para 1 mil por mês"
+      },
+      {
+        "value": "4+ anos",
+        "label": "Entregando software em produção"
+      },
+      {
+        "value": "2×",
+        "label": "Certificado AWS"
+      }
     ]
+  },
+  "index": {
+    "label": "Seções",
+    "work": {
+      "title": "Projetos",
+      "line": "Arquitetura, decisões e quanto custa manter"
+    },
+    "articles": {
+      "title": "Artigos",
+      "line": "Notas sobre infraestrutura e a conta da AWS"
+    },
+    "talks": {
+      "title": "Palestras",
+      "line": "Terraform, design patterns, comunidade"
+    },
+    "repos": {
+      "title": "Repositórios",
+      "line": "Código público que eu mantenho"
+    }
   },
   "tagline": "Eu não gosto muito de citações, mas já que você está aqui, não se esqueça de aproveitar a viagem!",
   "work": {
@@ -21,17 +51,23 @@
     "read": "Ler a documentação",
     "repo": "Código",
     "live": "No ar",
-    "progress": "provisionando"
+    "progress": "provisionando",
+    "all": "Todos os repositórios"
   },
   "articles": {
     "label": "Artigos",
     "tags": "Notas de campo / Números",
-    "read": "Ler"
+    "read": "Ler",
+    "all": "Todos os artigos"
+  },
+  "talks": {
+    "label": "Palestras",
+    "tags": "Terraform / Padrões / Comunidade",
+    "all": "Todas as palestras"
   },
   "experience": {
     "label": "Experiência",
     "tags": "Nuvem / Backend / Ensino",
-    "current": "Atual",
     "more": "Experiência completa"
   }
 }

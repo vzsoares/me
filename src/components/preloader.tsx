@@ -35,32 +35,43 @@ export function Preloader({ cmd, line1, line2, done }: Props) {
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
       tl.set(el, { animation: "none" })
         .to("[data-cmd]", {
-          duration: 0.5,
-          scrambleText: { text: `$ ${cmd}`, chars: "01", speed: 0.6 },
+          duration: 0.3,
+          scrambleText: { text: `$ ${cmd}`, chars: "01", speed: 0.8 },
         })
-        .from("[data-line]", { autoAlpha: 0, x: -8, stagger: 0.18, duration: 0.25 }, "-=0.1")
+        .fromTo(
+          "[data-line]",
+          { x: -8, autoAlpha: 0 },
+          { autoAlpha: 1, x: 0, stagger: 0.1, duration: 0.2 },
+          0.15,
+        )
         .to(
           counter,
           {
             value: 100,
-            duration: 0.9,
+            duration: 0.6,
             ease: "power3.inOut",
             onUpdate: () => {
               if (count) count.textContent = String(Math.round(counter.value)).padStart(3, "0");
             },
           },
-          0.15,
+          0.05,
         )
-        .fromTo(
-          "[data-bar]",
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.9, ease: "power3.inOut" },
-          0.15,
-        )
-        .from("[data-done]", { autoAlpha: 0, duration: 0.2 })
-        .add(finish, "+=0.1")
-        .to(el, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "<")
+        .to("[data-bar]", { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.05)
+        .fromTo("[data-done]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 })
+        .add(finish)
+        .to(el, { yPercent: -100, duration: 0.45, ease: "expo.inOut" })
         .set(el, { display: "none" });
+
+      // Any input skips the intro; jumping to the end still fires `finish`.
+      const events = ["pointerdown", "keydown", "wheel"] as const;
+      const skip = () => {
+        for (const type of events) window.removeEventListener(type, skip);
+        tl.progress(1);
+      };
+      for (const type of events) window.addEventListener(type, skip, { passive: true });
+      return () => {
+        for (const type of events) window.removeEventListener(type, skip);
+      };
     },
     { scope: root },
   );
@@ -75,18 +86,22 @@ export function Preloader({ cmd, line1, line2, done }: Props) {
         <p data-cmd className="text-fg">
           $ {cmd}
         </p>
-        <p data-line>+ {line1}</p>
-        <p data-line>+ {line2}</p>
-        <p data-done className="text-accent">
+        <p data-line className="invisible">
+          + {line1}
+        </p>
+        <p data-line className="invisible">
+          + {line2}
+        </p>
+        <p data-done className="invisible text-accent">
           {done}
         </p>
       </div>
       <div className="flex items-end justify-between gap-6">
         <div className="h-px flex-1 bg-line">
-          <div data-bar className="h-px origin-left bg-accent" />
+          <div data-bar className="h-px origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
         </div>
         <p data-count className="font-pixel text-6xl tabular-nums leading-none lg:text-8xl">
-          100
+          000
         </p>
       </div>
     </div>
