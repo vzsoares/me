@@ -58,14 +58,47 @@ The certificate waits for DNS validation, so the first apply takes a few minutes
 Branches are `dev` and `prod`. Only `prod` deploys; the IAM trust accepts only that branch.
 No GitHub environment is used (the OIDC `sub` must stay `ref:refs/heads/prod`).
 
-Now (CI only, no deploy, no AWS access):
+Repo and `dev` are already on GitHub; CI (check + infra validate) runs on `dev` and on pull
+requests. Nothing deploys from `dev`.
 
-1. Create the repo: `gh repo create vzsoares/me --private --source . --remote origin`.
-2. Push `dev`: `git push -u origin dev`. CI runs check + infra validate.
+## Launch checklist
 
-At launch, after the apply above:
+Order matters. Deploy only after the articles, talks, repos and home-review work has landed on
+`dev` (tasks E1 to E5). Steps marked **you** need your accounts or secrets.
 
-1. Settings → Secrets and variables → Actions → Variables (repository level): add the
-   four values from `github_variables`.
-2. Push `prod`. The run goes check → infra validate → deploy.
-3. Make the repo public: `gh repo edit vzsoares/me --visibility public`.
+Before the apply:
+
+1. **you**: log in to AWS (`aws sso login --profile zenhalab-prod`) and export `AWS_PROFILE`.
+2. **you**: in Cloudflare DNS for `zenhalab.com`, look for an explicit `me` record. `me.zenhalab.com`
+   answers today (503, proxied). A wildcard is fine; an explicit record must be deleted or
+   imported (`tofu import`), or the apply fails on the CNAME.
+3. **you**: labinfra applied. Check with `tofu state list` in its `bootstrap/` and `account/`
+   (state bucket and GitHub OIDC provider); apply them only if missing.
+4. Local pre-flight, no credentials: `bun run check`,
+   `tofu -chdir=infra fmt -check -recursive`, and
+   `tofu -chdir=infra init -backend=false && tofu -chdir=infra validate`.
+5. `dev` CI is green on the commit you will promote.
+
+Apply (see First apply above), then:
+
+1. **you**: paste `tofu -chdir=infra output github_variables`. An agent sets the four repository
+   variables with `gh variable set` after you approve.
+2. Merge `dev` into `prod` locally. Never fast-forward a worker branch into `prod`.
+3. The `prod` push is its own `--prod push` approval, filed for that exact sha. Only then push
+   `prod`; the run goes check → infra validate → deploy. Watch it with `gh run watch`.
+4. Verify:
+
+```sh
+curl -sI https://me.zenhalab.com/ | head -5
+curl -sI https://me.zenhalab.com/en/ | head -1
+for f in vinicius-zenha-resume-en vinicius-zenha-curriculo-pt; do
+  curl -sI "https://me.zenhalab.com/resume/$f.pdf" \
+    | grep -iE '^(HTTP|content-type)'
+done
+```
+
+   `/` answers 302 to `/en/`; `/en/` answers 200. Both resume PDFs answer 200 with
+   `content-type: application/pdf`.
+5. **you**: open the site on desktop and phone: `/` → `/en/`, the PT switch, a project page,
+   articles, talks, repos, both resume PDFs.
+6. After approval, make the repo public: `gh repo edit vzsoares/me --visibility public`.

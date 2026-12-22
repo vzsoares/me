@@ -5,7 +5,7 @@ Not built in the first pass. Nothing launches half-done: the site goes live in o
 ## Deploy follow-ups
 
 The stack and pipeline are built (`infra/`, `.github/workflows/deploy.yml`); applying them is
-manual (see `infra/README.md`). Next:
+manual: follow the launch checklist in `infra/README.md`. Next:
 
 - A project page about the site's own pipeline (dogfooding).
 - CloudFront access logs or real-user metrics, if traffic justifies the cost.
