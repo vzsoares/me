@@ -87,7 +87,9 @@ export const talks: readonly Talk[] = [
       en: "Summer workshop on PC repair, hands-on with hardware.",
       pt: "Oficina de verão de conserto de PC, mão na massa com hardware.",
     },
-    links: {},
+    links: {
+      video: "https://www.youtube.com/watch?v=IciRZKxuWaQ",
+    },
   },
   {
     slug: "inversao-de-dependencia",
