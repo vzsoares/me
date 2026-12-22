@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 // Runs before first paint: decides whether motion and the preloader are allowed, so the
 // server-rendered page never flashes states the user opted out of. The preloader plays only on
 // wide screens without Save-Data, where it costs least.
-const bootScript = `(function(){var d=document.documentElement;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("motion-ok");var s=false;try{s=sessionStorage.getItem("${BOOT_KEY}")==="1"}catch(e){}var c=navigator.connection;var n=!window.matchMedia("(min-width: 64rem)").matches||!!(c&&c.saveData);if(r||s||n)d.classList.add("no-preloader")})();`;
+const bootScript = `(function(){var d=document.documentElement;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("motion-ok");var s=false;try{s=sessionStorage.getItem("${BOOT_KEY}")==="1"}catch(e){s=false}var c=navigator.connection;var n=!window.matchMedia("(min-width: 64rem)").matches||!!(c&&c.saveData);if(r||s||n)d.classList.add("no-preloader")})();`;
 
 export default async function LocaleLayout({
   children,
