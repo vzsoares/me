@@ -6,5 +6,8 @@
   "label": "Code",
   "title": "Repos",
   "lead": "A short list of public repositories I maintain.",
-  "empty": "No repos yet."
+  "empty": "No repos yet.",
+  "stars": "Stars",
+  "updated": "Updated",
+  "visit": "Open on GitHub"
 }

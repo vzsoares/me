@@ -6,5 +6,8 @@
   "label": "Código",
   "title": "Repositórios",
   "lead": "Uma lista curta dos repositórios públicos que eu mantenho.",
-  "empty": "Nenhum repositório ainda."
+  "empty": "Nenhum repositório ainda.",
+  "stars": "Estrelas",
+  "updated": "Atualizado",
+  "visit": "Abrir no GitHub"
 }

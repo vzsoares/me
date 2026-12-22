@@ -1,3 +1,7 @@
+import { picks, privatePicks } from "./picks";
+import { type SnapshotRow, selectRepos } from "./select";
+import snapshot from "./snapshot.json";
+
 export type Repo = {
   name: string;
   description: string | null;
@@ -9,4 +13,6 @@ export type Repo = {
   url: string;
 };
 
-export const repos: readonly Repo[] = [];
+const rows: readonly SnapshotRow[] = snapshot;
+
+export const repos: readonly Repo[] = selectRepos(rows, picks, privatePicks);

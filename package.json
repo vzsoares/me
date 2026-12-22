@@ -15,7 +15,8 @@
     "check": "bun run lint && bun run typecheck && bun run test && bun run build",
     "diagrams": "bun scripts/diagrams.ts",
     "screens": "bun scripts/screens.ts",
-    "resume": "bun scripts/resume.ts"
+    "resume": "bun scripts/resume.ts",
+    "repos": "bun scripts/repos.ts"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
