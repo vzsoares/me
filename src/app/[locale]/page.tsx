@@ -98,7 +98,11 @@ export default async function Home({ params }: Props) {
         <div className="page-grid gap-y-8">
           <dl className="order-last col-span-4 grid grid-cols-3 gap-3 lg:order-none lg:col-span-3 lg:grid-cols-1 lg:gap-4">
             {home.hero.stats.map((stat, index) => (
-              <div key={stat.value} className="flex flex-col-reverse justify-end" data-hero={String(index + 2)}>
+              <div
+                key={stat.value}
+                className="flex flex-col-reverse justify-end"
+                data-hero={String(index + 2)}
+              >
                 <dt className="mt-1 text-fg-muted text-sm leading-snug">{stat.label}</dt>
                 <dd className="font-pixel text-2xl text-accent leading-none lg:text-3xl">
                   {stat.value}
