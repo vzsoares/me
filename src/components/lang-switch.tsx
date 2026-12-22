@@ -19,7 +19,7 @@ export function LangSwitch({ locale, label }: { locale: Locale; label: string })
             hrefLang={code}
             lang={code}
             aria-current={current ? "true" : undefined}
-            className={`px-1.5 py-0.5 transition-colors ${
+            className={`px-1.5 py-0.5 transition-colors max-sm:flex max-sm:h-12 max-sm:items-center ${
               current ? "bg-fg text-ink max-sm:hidden" : "text-fg-muted hover:text-fg"
             }`}
           >

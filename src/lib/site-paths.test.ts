@@ -52,6 +52,11 @@ describe("sitemap", () => {
     expect(urls).toHaveLength(sitePaths().length * locales.length + locales.length);
   });
 
+  test("has tag pages in both locales", () => {
+    for (const locale of locales)
+      expect(urls).toContain(`https://me.zenhalab.com/${locale}/articles/tag/aws/`);
+  });
+
   test("omits draft articles", () => {
     for (const article of articles.filter((a) => a.draft))
       expect(urls.some((url) => url.includes(`/articles/${article.slug}/`))).toBe(false);
