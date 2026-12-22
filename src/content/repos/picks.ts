@@ -5,14 +5,11 @@ export const picks: readonly string[] = [
   "nanduti",
   "moranduba",
   "moanete",
-  "lambda-kitchen",
-  "nextjs-ultimate-saas",
   "dotfiles",
   "mao-na-massa-terraform",
   "introducao-ao-terraform",
   "corrente-de-responsabilidade",
   "inversao-de-dependencia",
-  "catmail-phishing-go",
   "openapi-swagger-portal",
 ];
 

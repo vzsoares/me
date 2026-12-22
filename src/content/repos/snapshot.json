@@ -1,1 +1,104 @@
-[]
+[
+  {
+    "name": "nanduti",
+    "description": null,
+    "language": "Rust",
+    "stars": 0,
+    "updated": "2026-12-22T13:04:20Z",
+    "topics": [],
+    "url": "https://github.com/vzsoares/nanduti",
+    "isPrivate": false
+  },
+  {
+    "name": "moranduba",
+    "description": null,
+    "language": "Dart",
+    "stars": 0,
+    "updated": "2026-11-10T01:35:06Z",
+    "topics": [],
+    "url": "https://github.com/vzsoares/moranduba",
+    "isPrivate": false
+  },
+  {
+    "name": "moanete",
+    "description": "🎙️ AI meeting copilot — real-time transcription, LLM-powered insights, and Q&A as a browser app with PiP overlay",
+    "language": "TypeScript",
+    "stars": 1,
+    "updated": "2026-05-21T23:37:58Z",
+    "topics": [
+      "meeting-assistant",
+      "offline-first",
+      "ollama",
+      "real-time",
+      "speech-to-text",
+      "textual",
+      "transcription",
+      "whisper",
+      "llm",
+      "mcp",
+      "picture-in-picture"
+    ],
+    "url": "https://github.com/vzsoares/moanete",
+    "isPrivate": false
+  },
+  {
+    "name": "dotfiles",
+    "description": "Minimalistic dotfiles: Nvim - TMUX - zsh",
+    "language": "Rust",
+    "stars": 1,
+    "updated": "2026-12-22T16:07:20Z",
+    "topics": ["config", "dotfiles", "nvim", "tmux", "zsh"],
+    "url": "https://github.com/vzsoares/dotfiles",
+    "isPrivate": false
+  },
+  {
+    "name": "mao-na-massa-terraform",
+    "description": null,
+    "language": "HTML",
+    "stars": 0,
+    "updated": "2025-06-18T00:06:49Z",
+    "topics": [],
+    "url": "https://github.com/vzsoares/mao-na-massa-terraform",
+    "isPrivate": false
+  },
+  {
+    "name": "introducao-ao-terraform",
+    "description": "Terraform do zero ao uso",
+    "language": "CSS",
+    "stars": 1,
+    "updated": "2024-09-27T01:34:03Z",
+    "topics": ["learn", "terraform"],
+    "url": "https://github.com/vzsoares/introducao-ao-terraform",
+    "isPrivate": false
+  },
+  {
+    "name": "corrente-de-responsabilidade",
+    "description": "Implementando padrão corrente de responsabilidade na prática",
+    "language": "TypeScript",
+    "stars": 1,
+    "updated": "2024-08-07T00:54:14Z",
+    "topics": ["chain-of-responsibility", "learning-by-doing"],
+    "url": "https://github.com/vzsoares/corrente-de-responsabilidade",
+    "isPrivate": false
+  },
+  {
+    "name": "inversao-de-dependencia",
+    "description": "Implementando inversão de dependência passo a passo.",
+    "language": "TypeScript",
+    "stars": 0,
+    "updated": "2024-06-21T21:32:16Z",
+    "topics": ["dependency-inversion", "learn-by-doing"],
+    "url": "https://github.com/vzsoares/inversao-de-dependencia",
+    "isPrivate": false
+  },
+  {
+    "name": "openapi-swagger-portal",
+    "description": "Awesome OpenAPI/Swagger documentation portal 🚀 • Easily display multiple swagger UI's 🤩",
+    "language": "HTML",
+    "stars": 0,
+    "updated": "2025-08-02T13:58:24Z",
+    "topics": ["documentation", "openapi", "swagger"],
+    "url": "https://github.com/vzsoares/openapi-swagger-portal",
+    "isPrivate": false
+  }
+]
