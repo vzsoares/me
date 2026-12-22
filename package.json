@@ -11,7 +11,7 @@
     "format": "biome format --write .",
     "fix": "biome check --write .",
     "typecheck": "tsc --noEmit",
-    "test": "bun test src infra",
+    "test": "bun test src infra scripts",
     "check": "bun run lint && bun run typecheck && bun run test && bun run build",
     "diagrams": "bun scripts/diagrams.ts",
     "screens": "bun scripts/screens.ts",

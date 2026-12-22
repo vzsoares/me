@@ -1,8 +1,8 @@
 // Refreshes src/content/repos/snapshot.json from the GitHub API through gh. The site build never calls GitHub.
-import { writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { owner, picks, privatePicks } from "../src/content/repos/picks";
 import { fetchSnapshot } from "../src/content/repos/select";
+import { writeFormattedJson } from "./format-json";
 
 const out = join(resolve(import.meta.dir, ".."), "src/content/repos/snapshot.json");
 
@@ -23,5 +23,5 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-await writeFile(out, `${JSON.stringify(repos, null, 2)}\n`);
+await writeFormattedJson(out, repos);
 console.log(`repos: wrote ${repos.length} to snapshot.json`);
