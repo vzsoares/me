@@ -10,7 +10,7 @@ const SWIPE_PX = 48;
 
 export function SlideViewer({ slides, labels }: { slides: Slide[]; labels: Labels }) {
   const [state, dispatch] = useReducer(slideReducer, { index: 0, count: slides.length });
-  const touchX = useRef<number | null>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const synced = useRef(false);
 
   useEffect(() => {
@@ -22,7 +22,9 @@ export function SlideViewer({ slides, labels }: { slides: Slide[]; labels: Label
   }, []);
 
   useEffect(() => {
-    if (synced.current) window.history.replaceState(null, "", slideHash(state.index));
+    if (!synced.current) return;
+    if (state.index > 0 || window.location.hash.startsWith("#slide="))
+      window.history.replaceState(null, "", slideHash(state.index));
   }, [state.index]);
 
   const slide = slides[state.index];
@@ -36,6 +38,7 @@ export function SlideViewer({ slides, labels }: { slides: Slide[]; labels: Label
       tabIndex={0}
       className="border border-line outline-none focus-visible:border-accent"
       onKeyDown={(event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
         if (event.key === "ArrowRight") dispatch({ type: "next" });
         else if (event.key === "ArrowLeft") dispatch({ type: "prev" });
         else if (event.key === "Home") dispatch({ type: "go", index: 0 });
@@ -44,23 +47,26 @@ export function SlideViewer({ slides, labels }: { slides: Slide[]; labels: Label
         event.preventDefault();
       }}
       onTouchStart={(event) => {
-        touchX.current = event.touches[0]?.clientX ?? null;
+        const point = event.touches[0];
+        touch.current = point ? { x: point.clientX, y: point.clientY } : null;
       }}
       onTouchEnd={(event) => {
-        const start = touchX.current;
-        const end = event.changedTouches[0]?.clientX;
-        touchX.current = null;
-        if (start === null || end === undefined) return;
-        if (end - start <= -SWIPE_PX) dispatch({ type: "next" });
-        else if (end - start >= SWIPE_PX) dispatch({ type: "prev" });
+        const start = touch.current;
+        const end = event.changedTouches[0];
+        touch.current = null;
+        if (!start || !end) return;
+        const dx = end.clientX - start.x;
+        if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(end.clientY - start.y)) return;
+        dispatch({ type: dx < 0 ? "next" : "prev" });
       }}
     >
       <div aria-live="polite" className="flex min-h-72 flex-col justify-center gap-5 p-6 lg:p-12">
         <h3 className="text-2xl tracking-tight lg:text-4xl">{slide.title}</h3>
         {slide.lines.length > 0 ? (
           <ul className="space-y-2 text-fg-muted leading-relaxed lg:text-lg">
-            {slide.lines.map((line) => (
-              <li key={line}>{line}</li>
+            {slide.lines.map((line, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: static list, lines may repeat
+              <li key={`${i}-${line}`}>{line}</li>
             ))}
           </ul>
         ) : null}
