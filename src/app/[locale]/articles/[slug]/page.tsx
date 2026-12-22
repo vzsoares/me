@@ -107,7 +107,7 @@ export default async function ArticlePage({ params }: Props) {
           </ul>
           {prev || next ? (
             <nav
-              aria-label={pager.allArticles}
+              aria-label={pager.more}
               className="mt-10 grid gap-4 border-line border-t pt-6 sm:grid-cols-2"
             >
               {prev ? (

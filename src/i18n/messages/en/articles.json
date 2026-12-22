@@ -14,5 +14,6 @@
   "newer": "Newer",
   "older": "Older",
   "allArticles": "All articles",
-  "noneForTag": "No articles with this tag."
+  "noneForTag": "No articles with this tag.",
+  "more": "More articles"
 }
