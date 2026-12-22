@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Repositórios",
+    "description": "Uma lista curta dos repositórios públicos que eu mantenho."
+  },
+  "label": "Código",
+  "title": "Repositórios",
+  "lead": "Uma lista curta dos repositórios públicos que eu mantenho.",
+  "empty": "Nenhum repositório ainda."
+}

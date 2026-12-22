@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Articles",
+    "description": "Notes on infrastructure, serverless and keeping the AWS bill in check."
+  },
+  "label": "Writing",
+  "title": "Articles",
+  "lead": "Notes on infrastructure, serverless and keeping the AWS bill in check.",
+  "empty": "No articles yet."
+}

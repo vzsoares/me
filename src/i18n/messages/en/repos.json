@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Repos",
+    "description": "A short list of public repositories I maintain."
+  },
+  "label": "Code",
+  "title": "Repos",
+  "lead": "A short list of public repositories I maintain.",
+  "empty": "No repos yet."
+}

@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Artigos",
+    "description": "Notas sobre infraestrutura, serverless e como manter a conta da AWS sob controle."
+  },
+  "label": "Escrita",
+  "title": "Artigos",
+  "lead": "Notas sobre infraestrutura, serverless e como manter a conta da AWS sob controle.",
+  "empty": "Nenhum artigo ainda."
+}
