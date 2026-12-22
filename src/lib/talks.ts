@@ -1,6 +1,6 @@
 import type { Talk } from "@/content/talks";
 
-/** Newest first; ties keep input order. Partial dates (`2025`) sort before a full date in that year. */
+/** Newest first; ties keep input order. A partial date (`2025`) sorts after full dates of that year and is `given` once today is past its first day, so planned partial dates are not supported. */
 export function sortTalks<T extends Pick<Talk, "date">>(list: readonly T[]): T[] {
   return [...list].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }

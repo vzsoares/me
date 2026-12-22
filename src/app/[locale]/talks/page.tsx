@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TalkRow } from "@/components/talk-row";
+import { site } from "@/content/site";
 import { talks } from "@/content/talks";
 import { isLocale, locales } from "@/i18n/config";
 import { t } from "@/i18n/messages";
@@ -32,7 +33,10 @@ export default async function Talks({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ui = t(locale, "talks");
-  const { upcoming, given } = splitTalks(talks, new Date().toISOString().slice(0, 10));
+  const { upcoming, given } = splitTalks(
+    talks,
+    new Intl.DateTimeFormat("en-CA", { timeZone: site.timeZone }).format(new Date()),
+  );
   const groups = [
     { id: "upcoming", title: ui.upcoming, items: upcoming },
     { id: "given", title: ui.given, items: given },

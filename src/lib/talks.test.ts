@@ -31,6 +31,12 @@ describe("talk ordering", () => {
     expect(given.map((t) => t.date)).toEqual(["2026-01-09", "2025-12-31"]);
   });
 
+  test("partial dates are given once today is past their first day", () => {
+    const { upcoming, given } = splitTalks([at("2026"), at("2026-12")], "2026-12-22");
+    expect(upcoming).toEqual([]);
+    expect(given.map((t) => t.date)).toEqual(["2026-12", "2026"]);
+  });
+
   test("empty list splits to empty groups", () => {
     expect(splitTalks([], "2026-01-01")).toEqual({ upcoming: [], given: [] });
   });
