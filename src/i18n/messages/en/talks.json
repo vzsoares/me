@@ -6,5 +6,21 @@
   "label": "Speaking",
   "title": "Talks",
   "lead": "Talks I have given and ones coming up, with links to video and code.",
-  "empty": "No talks yet."
+  "empty": "No talks yet.",
+  "upcoming": "Upcoming",
+  "given": "Given",
+  "event": "Event",
+  "date": "Date",
+  "language": "Language",
+  "summary": "Summary",
+  "links": "Links",
+  "video": "Video",
+  "repo": "Repository",
+  "slides": "Slides (PDF)",
+  "back": "All talks",
+  "slidesTitle": "Slides",
+  "slideRegion": "Slides",
+  "prev": "Prev",
+  "next": "Next",
+  "count": "{n} / {total}"
 }

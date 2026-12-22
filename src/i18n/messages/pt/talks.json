@@ -6,5 +6,21 @@
   "label": "Palestras",
   "title": "Palestras",
   "lead": "Palestras que já dei e as próximas, com links para vídeo e código.",
-  "empty": "Nenhuma palestra ainda."
+  "empty": "Nenhuma palestra ainda.",
+  "upcoming": "Próximas",
+  "given": "Realizadas",
+  "event": "Evento",
+  "date": "Data",
+  "language": "Idioma",
+  "summary": "Resumo",
+  "links": "Links",
+  "video": "Vídeo",
+  "repo": "Repositório",
+  "slides": "Slides (PDF)",
+  "back": "Todas as palestras",
+  "slidesTitle": "Slides",
+  "slideRegion": "Slides",
+  "prev": "Anterior",
+  "next": "Próximo",
+  "count": "{n} / {total}"
 }
