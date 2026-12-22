@@ -44,7 +44,7 @@ aws sts get-caller-identity \
 Then:
 
 ```sh
-tofu -chdir=infra init \
+tofu -chdir=infra init -reconfigure \
   -backend-config=backend.hcl
 tofu -chdir=infra plan -out=tfplan
 tofu -chdir=infra apply tfplan
@@ -83,7 +83,8 @@ Apply (see First apply above), then:
 
 1. **you**: paste `tofu -chdir=infra output github_variables`. An agent sets the four repository
    variables with `gh variable set` after you approve.
-2. Merge `dev` into `prod` locally. Never fast-forward a worker branch into `prod`.
+2. In `prod` (created locally on the first launch), `git merge --ff-only dev`, so the sha is the
+   one CI already checked. Never fast-forward a worker branch into `prod`.
 3. The `prod` push is its own `--prod push` approval, filed for that exact sha. Only then push
    `prod`; the run goes check → infra validate → deploy. Watch it with `gh run watch`.
 4. Verify:
@@ -91,14 +92,15 @@ Apply (see First apply above), then:
 ```sh
 curl -sI https://me.zenhalab.com/ | head -5
 curl -sI https://me.zenhalab.com/en/ | head -1
+curl -sI https://me.zenhalab.com/en | head -3
 for f in vinicius-zenha-resume-en vinicius-zenha-curriculo-pt; do
   curl -sI "https://me.zenhalab.com/resume/$f.pdf" \
     | grep -iE '^(HTTP|content-type)'
 done
 ```
 
-   `/` answers 302 to `/en/`; `/en/` answers 200. Both resume PDFs answer 200 with
-   `content-type: application/pdf`.
+   `/` answers 302 to `/en/`; `/en/` answers 200; `/en` answers 301 to `/en/`. Both resume
+   PDFs answer 200 with `content-type: application/pdf`.
 5. **you**: open the site on desktop and phone: `/` → `/en/`, the PT switch, a project page,
    articles, talks, repos, both resume PDFs.
 6. After approval, make the repo public: `gh repo edit vzsoares/me --visibility public`.
