@@ -6,5 +6,13 @@
   "label": "Writing",
   "title": "Articles",
   "lead": "Notes on infrastructure, serverless and keeping the AWS bill in check.",
-  "empty": "No articles yet."
+  "empty": "No articles yet.",
+  "tags": "Tags",
+  "all": "All",
+  "tagLead": "Articles tagged",
+  "feed": "RSS feed",
+  "newer": "Newer",
+  "older": "Older",
+  "allArticles": "All articles",
+  "noneForTag": "No articles with this tag."
 }

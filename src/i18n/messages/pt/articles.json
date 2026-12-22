@@ -6,5 +6,13 @@
   "label": "Escrita",
   "title": "Artigos",
   "lead": "Notas sobre infraestrutura, serverless e como manter a conta da AWS sob controle.",
-  "empty": "Nenhum artigo ainda."
+  "empty": "Nenhum artigo ainda.",
+  "tags": "Tags",
+  "all": "Todos",
+  "tagLead": "Artigos com a tag",
+  "feed": "Feed RSS",
+  "newer": "Mais recente",
+  "older": "Mais antigo",
+  "allArticles": "Todos os artigos",
+  "noneForTag": "Nenhum artigo com esta tag."
 }

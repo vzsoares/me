@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/blocks";
 import { Cover } from "@/components/cover";
-import { articles, getArticle, readingMinutes } from "@/content/articles";
+import { adjacent, articles, getArticle, readingMinutes } from "@/content/articles";
 import { formatMonth, localePath, site } from "@/content/site";
 import { isLocale, locales } from "@/i18n/config";
 import { t } from "@/i18n/messages";
@@ -47,6 +47,10 @@ export default async function ArticlePage({ params }: Props) {
   const ui = t(locale, "doc");
   const common = t(locale, "common");
   const sections = article.body[locale];
+  const pager = t(locale, "articles");
+  const { prev, next } = article.draft
+    ? { prev: undefined, next: undefined }
+    : adjacent(article.slug);
 
   return (
     <article className="prose-doc pt-8 pb-28 lg:pt-10">
@@ -101,6 +105,39 @@ export default async function ArticlePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {prev || next ? (
+            <nav
+              aria-label={pager.allArticles}
+              className="mt-10 grid gap-4 border-line border-t pt-6 sm:grid-cols-2"
+            >
+              {prev ? (
+                <Link
+                  href={localePath(locale, `articles/${prev.slug}`)}
+                  rel="prev"
+                  className="group block"
+                >
+                  <span className="label text-fg-subtle">← {pager.newer}</span>
+                  <span className="mt-1 block transition-colors group-hover:text-accent">
+                    {prev.title[locale]}
+                  </span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {next ? (
+                <Link
+                  href={localePath(locale, `articles/${next.slug}`)}
+                  rel="next"
+                  className="group block sm:text-right"
+                >
+                  <span className="label text-fg-subtle">{pager.older} →</span>
+                  <span className="mt-1 block transition-colors group-hover:text-accent">
+                    {next.title[locale]}
+                  </span>
+                </Link>
+              ) : null}
+            </nav>
+          ) : null}
         </div>
       </div>
     </article>
