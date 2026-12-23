@@ -24,6 +24,19 @@ describe("viewer-request", () => {
     });
   });
 
+  test("a repeated query parameter keeps every value, and an empty one keeps its name", () => {
+    const tag = { value: "a", multiValue: [{ value: "a" }, { value: "b" }] };
+    expect(run("/", { tag, draft: { value: "" } })).toMatchObject({
+      headers: { location: { value: "/en/?tag=a&tag=b&draft" } },
+    });
+  });
+
+  // Bun runs for...of, CloudFront refuses the whole file: only the source can show it here.
+  test("uses no for...of, which the CloudFront runtime rejects", () => {
+    const code = source.replace(/\/\/.*$/gm, "");
+    expect(code).not.toMatch(/\bfor\s*\([^;)]*\bof\b/);
+  });
+
   test("directory paths serve their index.html", () => {
     expect(run("/pt/projects/shortener/")).toMatchObject({
       uri: "/pt/projects/shortener/index.html",

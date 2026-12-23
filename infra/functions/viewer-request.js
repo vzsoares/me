@@ -1,12 +1,14 @@
 // CloudFront Functions (cloudfront-js-2.0): maps clean URLs onto the static export.
 // The runtime has no module system, so `handler` stays a top-level function.
 
+// The runtime rejects `for...of` when it loads the file, which fails every request.
 function querystring(qs) {
   const parts = [];
-  for (const key in qs) {
-    const values = qs[key].multiValue || [qs[key]];
-    for (const item of values) parts.push(item.value === "" ? key : `${key}=${item.value}`);
-  }
+  Object.keys(qs).forEach((key) => {
+    (qs[key].multiValue || [qs[key]]).forEach((item) => {
+      parts.push(item.value === "" ? key : `${key}=${item.value}`);
+    });
+  });
   return parts.length ? `?${parts.join("&")}` : "";
 }
 
