@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 
 const workflow = await Bun.file(".github/workflows/deploy.yml").text();
 const variables = await Bun.file("infra/variables.tf").text();
+const trust = await Bun.file("infra/github.tf").text();
 
 function deployJob(): string {
   const start = workflow.indexOf("\n  deploy:");
@@ -29,4 +30,10 @@ test("deploy job has no environment, keeping the OIDC sub on the branch ref", ()
 test("IAM trust deploy branch defaults to prod", () => {
   const match = variables.match(/variable "github_deploy_branch" \{[^}]*default\s*=\s*"([^"]*)"/);
   expect(match?.[1]).toBe("prod");
+});
+
+test("IAM trust uses the immutable OIDC subject, with owner and repo ids", () => {
+  const match = variables.match(/variable "github_oidc_repository" \{[^}]*default\s*=\s*"([^"]*)"/);
+  expect(match?.[1]).toMatch(/^[\w-]+@\d+\/[\w-]+@\d+$/);
+  expect(trust).toContain("repo:${var.github_oidc_repository}:ref:refs/heads/");
 });
