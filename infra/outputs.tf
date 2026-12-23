@@ -3,7 +3,7 @@ output "site_url" {
 }
 
 output "github_variables" {
-  description = "Set these as repository variables (Settings → Secrets and variables → Actions → Variables)."
+  description = "Repository settings for Actions: AWS_DEPLOY_ROLE_ARN as a secret (logs print variables, and it holds the account ID), the rest as variables."
   value = {
     AWS_DEPLOY_ROLE_ARN = aws_iam_role.deploy.arn
     AWS_REGION          = var.aws_region

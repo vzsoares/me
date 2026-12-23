@@ -81,8 +81,8 @@ Before the apply:
 
 Apply (see First apply above), then:
 
-1. **you**: paste `tofu -chdir=infra output github_variables`. An agent sets the four repository
-   variables with `gh variable set` after you approve.
+1. **you**: paste `tofu -chdir=infra output github_variables`. After you approve, an agent
+   sets `AWS_DEPLOY_ROLE_ARN` with `gh secret set` and the other three with `gh variable set`.
 2. In `prod` (created locally on the first launch), `git merge --ff-only dev`, so the sha is the
    one CI already checked. Never fast-forward a worker branch into `prod`.
 3. The `prod` push is its own `--prod push` approval, filed for that exact sha. Only then push
