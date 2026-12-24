@@ -92,7 +92,7 @@ header { display: flex; justify-content: space-between; align-items: flex-end; g
 h1 { margin: 0; font-size: 23pt; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
 .title { margin-top: 5pt; font-family: "Geist Mono", monospace; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #b4520f; }
 .contacts { text-align: right; font-family: "Geist Mono", monospace; font-size: 7.3pt; line-height: 1.55; color: #3d3b37; }
-h2 { margin: 11pt 0 4pt; font-family: "Geist Mono", monospace; font-size: 7.6pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #b4520f; }
+h2 { margin: 10pt 0 4pt; font-family: "Geist Mono", monospace; font-size: 7.6pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #b4520f; }
 .b2b { color: #b4520f; }
 .meta { color: #5d5a54; font-size: 7.6pt; white-space: nowrap; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }

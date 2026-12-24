@@ -192,6 +192,7 @@ export const skills: { group: Localized; items: string[] }[] = [
 ];
 
 export const certifications: { name: string; issuer: string; date: string }[] = [
+  { name: "AWS Certified AI Business Strategist", issuer: "AWS", date: "2026-12" },
   { name: "AWS Certified AI Practitioner", issuer: "AWS", date: "2026-02" },
   { name: "AWS Certified Cloud Practitioner", issuer: "AWS", date: "2025-12" },
   { name: "EF SET English Certificate, C1 Advanced", issuer: "EF SET", date: "2025-07" },

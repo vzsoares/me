@@ -19,8 +19,8 @@ export const resume = {
     languages: { en: "Languages", pt: "Idiomas" },
   },
   summary: {
-    en: "Full-stack developer with 4+ years shipping production software at a startup that sells affordable housing online. I own the company's AWS infrastructure as code in Terraform, build serverless, event-driven backends in TypeScript and Python, and led a cost sweep that cut the AWS bill by ~80%. AWS Certified Cloud Practitioner and AI Practitioner; volunteer mentor at PodCodar and speaker at Python Sudeste 2025.",
-    pt: "Desenvolvedor full-stack com 4+ anos entregando software em produção numa startup que vende habitação popular online. Sou responsável pela infraestrutura AWS da empresa como código em Terraform, construo backends serverless e orientados a eventos em TypeScript e Python, e liderei uma varredura de custos que cortou a conta AWS em ~80%. AWS Certified Cloud Practitioner e AI Practitioner; mentor voluntário na PodCodar e palestrante na Python Sudeste 2025.",
+    en: "Full-stack developer with 4+ years shipping production software at a startup that sells affordable housing online. I own the company's AWS infrastructure as code in Terraform, build serverless, event-driven backends in TypeScript and Python, and led a cost sweep that cut the AWS bill by ~80%. AWS Certified Cloud Practitioner, AI Practitioner and AI Business Strategist; volunteer mentor at PodCodar and speaker at Python Sudeste 2025.",
+    pt: "Desenvolvedor full-stack com 4+ anos entregando software em produção numa startup que vende habitação popular online. Sou responsável pela infraestrutura AWS da empresa como código em Terraform, construo backends serverless e orientados a eventos em TypeScript e Python, e liderei uma varredura de custos que cortou a conta AWS em ~80%. AWS Certified Cloud Practitioner, AI Practitioner e AI Business Strategist; mentor voluntário na PodCodar e palestrante na Python Sudeste 2025.",
   },
   projects: [
     {
